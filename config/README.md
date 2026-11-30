@@ -61,7 +61,7 @@ Stops the new panels, restores the backed-up Waybar files and re-enables the old
 | What | Where |
 |---|---|
 | Disks shown, GPU PCI address, hwmon names, CPU/GPU labels, shelf size, store rows, alert thresholds | `~/.config/dusk/dusk.json`, then `systemctl --user restart dusk-sys` |
-| Panel height and position | `PANEL GEOMETRY` at the bottom of `~/.config/dusk/eww/eww.yuck` (956px now, the height of the old left panel) |
+| Panel height and position | `PANEL GEOMETRY` at the bottom of `~/.config/dusk/eww/eww.yuck` (1002px, y 64 to 1066; the dock must have `exclusive_zone false`) |
 | Colours and type | Tokens at the top of `eww.scss` and `style.css` |
 | Preview the alert states | `systemctl --user stop dusk-sys`, then `python3 ~/.config/dusk/scripts/sys.py --demo red` (or `game`, `idle`); Ctrl-C and start the service again when done |
 
@@ -84,7 +84,11 @@ Not tested, because it needs your laptop:
 - **Hardware readings.** CPU temperature, fan rpm, `nvidia-smi`, battery and Wi-Fi name use the paths from the reference doc but have never read your hardware.
 - **Real libraries.** Cover lookup and "now playing" detection ran only against the fake library.
 - **Unchanged built-in Waybar modules** (tray, volume, battery, Wi-Fi) had nothing to show in the container.
-- **Panel height.** 956px assumes the dock reserves the same space it does today. If a panel overlaps the dock or stops short, change `:height`.
+- **Panel height.** 1002px assumes the dock no longer reserves space (`exclusive_zone false`). If a panel is cut off or stops short, change `:height`.
+
+## Dock icons
+
+`dock/make-mono-icons.sh` copies the `Tela-circle-red-gamer` icon theme to `~/.local/share/icons/Dusk-mono` and recolours it to match the mockup dock. It leaves the original alone and does not change the COSMIC setting; set the icon theme to `Dusk-mono` yourself.
 
 ## Re-render after an edit
 
@@ -98,4 +102,4 @@ It writes `test/out/game.png` and prints any Eww errors.
 
 ## Where it differs from the mockup
 
-The full, current list is in [`../AGENTS.md`](../AGENTS.md#where-the-draft-config-differs-from-the-mockup). The biggest gaps: the dock is not restyled, the side panels are 956px tall instead of 1002px, and several details of the top bar and panels are simplified.
+The full, current list is in [`../AGENTS.md`](../AGENTS.md#where-the-draft-config-differs-from-the-mockup). The biggest gaps: the animated bits (equaliser, gauge ticks, grain) are static, the network chart has no fill below the midline, and several details of the top bar and panels are simplified.

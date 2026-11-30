@@ -53,6 +53,15 @@ tooltip label { color: @cream; }
   padding: 0;
   margin: 9px 2px;
 }
+/* COSMIC workspaces are dynamic and Waybar only lists existing ones, so every listed
+   inactive workspace is shown as occupied (small dot under the number) */
+#workspaces button:not(.active) {
+  color: @muted;
+  background-image: linear-gradient(@muted, @muted);
+  background-repeat: no-repeat;
+  background-position: center 19px;
+  background-size: 3px 3px;
+}
 #workspaces button:hover { color: @cream; background: rgba(255, 240, 228, 0.07); }
 #workspaces button.active { color: #ffffff; background: @accent; min-width: 34px; }
 #workspaces button.urgent { color: @warn; }
@@ -60,7 +69,7 @@ tooltip label { color: @cream; }
 
 /* ---- centre ---- */
 #media { padding: 0 8px 0 14px; }
-#custom-eq { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; color: @hot; margin-right: 10px; letter-spacing: 1px; }
+#custom-eq { font-family: "JetBrainsMono Nerd Font"; font-size: 14px; font-weight: 700; color: @hot; margin-right: 10px; letter-spacing: 2px; min-width: 30px; }
 #custom-nowplaying {
   font-size: 12.5px;
   min-width: 214px;
@@ -71,7 +80,7 @@ tooltip label { color: @cream; }
   background-position: 0 30px, 0 30px;
   background-size: 0% 2px, 100% 2px;
 }
-#custom-nowplaying.stopped { color: @muted; }
+#custom-nowplaying.stopped { color: @dim; }
 #custom-prev, #custom-next, #custom-playpause {
   font-family: "JetBrainsMono Nerd Font";
   font-size: 12px;
@@ -85,6 +94,17 @@ tooltip label { color: @cream; }
 
 /* ---- right ---- */
 #tray { margin-right: 10px; }
+#custom-bell { font-family: "JetBrainsMono Nerd Font"; font-size: 15px; color: @muted; margin-right: 8px; }
+#custom-bell:hover { color: @cream; }
+#custom-sep1, #custom-sep2 {
+  min-width: 1px;
+  min-height: 18px;
+  margin: 12px 8px;
+  padding: 0;
+  font-size: 1px;
+  color: transparent;
+  background: rgba(255, 240, 228, 0.16);
+}
 #custom-cpu, #custom-gpu, #custom-ram {
   font-family: "JetBrainsMono Nerd Font";
   font-size: 12.5px;
@@ -146,7 +166,8 @@ tooltip label { color: @cream; }
   font-weight: 500;
   margin: 0 6px;
 }
-#network { margin-left: 12px; }
+#network { margin: 0 0 0 4px; }
+#custom-net { font-family: "JetBrainsMono Nerd Font"; font-size: 12.5px; font-weight: 500; margin: 0 6px 0 6px; min-width: 34px; }
 #battery.warning:not(.charging) { color: @warn; }
 #battery.critical:not(.charging) { color: @hot; }
 #custom-updates {

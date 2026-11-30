@@ -128,7 +128,7 @@ These describe how the draft is built, including its compromises. They are not d
 | Data | `dusk-sys.service` (Python, stdlib) | One sampler writes one JSON file every 2 s; the bar and the panel both read it. |
 | Dock | COSMIC panel config | Not built. |
 
-Panel height in the draft is **956px** (y 64 to 1020) instead of the target 1002px, because the dock reserves the strip below.
+Panel height is now the target **1002px** (y 64 to 1066): the COSMIC dock was set to `exclusive_zone false`, so it no longer reserves the strip below.
 
 Carried over from the old setup: systemd user units for startup, bottom layer for both side panels, never waking a suspended dGPU, COSMIC top panel stays off. The full list of differences is in `AGENTS.md`.
 
@@ -144,5 +144,5 @@ Carried over from the old setup: systemd user units for startup, bottom layer fo
 | 2026-11-30 | Add Oxanium (numbers) and Doto (clock) to Inter + JetBrainsMono | Hierarchy needs a display face; the dot-matrix clock carries the lofi note. |
 | 2026-11-30 | Eww for both side panels | The layout needs a real widget toolkit. |
 | 2026-11-30 | One sampler feeds both bar and panels | Numbers never disagree; one process instead of Conky plus per-module polling. |
-| 2026-11-30 | Draft config only: panels 956px tall, stopping above the dock | The dock reserves that strip. A compromise to revisit on the laptop, not a design change. |
+| 2026-11-30 | Draft config only: panels 956px tall, stopping above the dock | The dock reserved that strip. Superseded: the dock no longer reserves space and the panels run the full 1002px. |
 | 2026-11-30 | The mockup is the visual target; `config/` is an untrusted draft | Owner's call for setting up the machine. |

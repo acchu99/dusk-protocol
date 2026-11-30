@@ -8,13 +8,17 @@ Prints display-ready JSON. The last good answer is cached in ~/.cache/dusk,
 so a failed request (offline, API hiccup) shows the previous data instead of nothing.
 Standard library only.
 """
-import json, os, sys, time, urllib.request
+import json, os, re, sys, time, urllib.request
 
 HOME = os.path.expanduser("~")
 CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME", HOME + "/.config"), "dusk", "dusk.json")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", HOME + "/.cache"), "dusk")
 EPIC = "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country={cc}"
 STEAM = "https://store.steampowered.com/api/featuredcategories?cc={cc}"
+SEARCH = "https://store.steampowered.com/search/results/?query&start=0&count=30&filter={f}&category1=998&cc={cc}&infinite=1"
+FREE_PAGE = "https://store.epicgames.com/en-US/free-games"
+# Valve hardware shows up in the Steam lists; this panel is for games.
+HARDWARE = re.compile(r"^(steam\s+(deck|machine|frame|controller|link)|valve\s+index)\b", re.I)
 
 
 def conf():
@@ -51,6 +55,17 @@ def until(ts, suffix=" left", prefix=""):
     return f"{prefix}{max(1, int(s // 60))} m{suffix}"
 
 
+def epic_url(e):
+    """Store page for one Epic element, or the free-games page when the API gives no slug."""
+    slugs = [m.get("pageSlug") for m in (e.get("offerMappings") or [])]
+    slugs += [m.get("pageSlug") for m in ((e.get("catalogNs") or {}).get("mappings") or [])]
+    slugs += [e.get("productSlug"), e.get("urlSlug")]
+    for s in slugs:
+        if s and re.fullmatch(r"[\w\-/]+", s):
+            return "https://store.epicgames.com/en-US/p/" + s.split("/")[0]
+    return FREE_PAGE
+
+
 def epic(c):
     els = get(EPIC.format(cc=c["store_country"].upper()))["data"]["Catalog"]["searchStore"]["elements"]
     now, nxt, nxt_start = [], [], 0
@@ -60,14 +75,14 @@ def epic(c):
         up = [o for grp in (promo.get("upcomingPromotionalOffers") or []) for o in (grp.get("promotionalOffers") or [])]
         price = ((e.get("price") or {}).get("totalPrice") or {}).get("discountPrice")
         if cur and price == 0:
-            now.append({"title": e["title"], "left": until(parse_ts(cur[0].get("endDate", "")))})
+            now.append({"title": e["title"], "left": until(parse_ts(cur[0].get("endDate", ""))), "url": epic_url(e)})
         elif up and (up[0].get("discountSetting") or {}).get("discountPercentage") == 0:
             start = parse_ts(up[0].get("startDate", ""))
-            nxt.append({"title": e["title"], "left": until(start, "", "in ")})
+            nxt.append({"title": e["title"], "left": until(start, "", "in "), "url": epic_url(e)})
             nxt_start = start if not nxt_start else min(nxt_start, start)
     return {
-        "now": now or [{"title": "Nothing free right now", "left": ""}], "has_now": bool(now),
-        "next": nxt or [{"title": "Not announced yet", "left": ""}], "has_next": bool(nxt),
+        "now": now or [{"title": "Nothing free right now", "left": "", "url": FREE_PAGE}], "has_now": bool(now),
+        "next": nxt or [{"title": "Not announced yet", "left": "", "url": FREE_PAGE}], "has_next": bool(nxt),
         "next_label": "NEXT · " + time.strftime("%a %-d %b", time.localtime(nxt_start)).upper() if nxt_start else "NEXT",
     }
 
@@ -77,14 +92,37 @@ def money(cents):
     return f"${v:.2f}" if cents % 100 else f"${v:.0f}"
 
 
+def search_items(f, cc):
+    """Extra games from the store search (category 998 = games only), shaped like the featured items."""
+    req = urllib.request.Request(SEARCH.format(f=f, cc=cc), headers={"User-Agent": "dusk-protocol-panel"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        html = json.load(r).get("results_html") or ""
+    out = []
+    for row in re.split(r'(?=<a [^>]*data-ds-appid=)', html)[1:]:
+        m = re.search(r'data-ds-appid="(\d+)', row)
+        t = re.search(r'<span class="title">(.*?)</span>', row, re.S)
+        d = re.search(r'data-discount="(\d+)"', row)
+        pr = re.search(r'data-price-final="(\d+)"', row)
+        if m and t and pr:
+            out.append({"id": int(m.group(1)), "name": re.sub(r"<[^>]+>", "", t.group(1)).replace("&amp;", "&").replace("&#39;", "'").strip(),
+                        "discount_percent": int(d.group(1)) if d else 0, "final_price": int(pr.group(1)), "type": 0})
+    return out
+
+
 def steam(c):
     data = get(STEAM.format(cc=c["store_country"]))
     rows = int(c.get("store_rows", 8))
 
-    def items(key):
+    def items(key, more=None):
         seen, out = set(), []
-        for it in (data.get(key) or {}).get("items") or []:
-            if it.get("id") in seen or not it.get("name"):
+        pool = list((data.get(key) or {}).get("items") or [])
+        if more and sum(1 for i in pool if (i.get("final_price") or 0) > 0 and not HARDWARE.match(i.get("name") or "")) < rows:
+            try:
+                pool += search_items(more, c["store_country"])
+            except Exception:
+                pass
+        for it in pool:
+            if it.get("id") in seen or not it.get("name") or HARDWARE.match(it["name"]):
                 continue
             seen.add(it["id"])
             out.append(it)
@@ -99,8 +137,8 @@ def steam(c):
         "badge": f"-{i['discount_percent']}%", "bclass": "b3" if i["discount_percent"] >= 70 else "b2" if i["discount_percent"] >= 50 else "b1",
         "name": i["name"], "sub": money(i.get("original_price") or 0), "subclass": "was", "now": money(i.get("final_price") or 0), "url": url(i),
     } for i in deals]]
-    for key in ("top_sellers", "new_releases"):
-        paid = [i for i in items(key) if (i.get("final_price") or 0) > 0][:rows]
+    for key, more in (("top_sellers", "topsellers"), ("new_releases", "popularnew")):
+        paid = [i for i in items(key, more) if (i.get("final_price") or 0) > 0][:rows]
         lists.append([{
             "badge": str(n + 1), "bclass": "rk", "name": i["name"],
             "sub": f"-{i['discount_percent']}%" if i.get("discount_percent") else "", "subclass": "off",
@@ -110,7 +148,7 @@ def steam(c):
 
 
 EMPTY = {
-    "epic": {"now": [{"title": "Could not reach Epic", "left": ""}], "has_now": False, "next": [], "has_next": False, "next_label": "NEXT", "updated": "offline"},
+    "epic": {"now": [{"title": "Could not reach Epic", "left": "", "url": FREE_PAGE}], "has_now": False, "next": [], "has_next": False, "next_label": "NEXT", "updated": "offline"},
     "steam": {"lists": [[], [], []], "ok": False, "updated": "offline"},
 }
 

@@ -17,3 +17,7 @@ config/test/out/
 .env
 .env.*
 .claude/settings.local.json
+
+# real-laptop screenshots and scratch work
+.laptop-shots/
+.scratch/

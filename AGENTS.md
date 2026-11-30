@@ -52,54 +52,47 @@ Compare each state with the real desktop (`cosmic-screenshot --interactive=false
 | Cards | radius 18, padding 14×16, 10px apart |
 | Dock | centred, 12px from bottom, height 66, radius 24, 48px tiles |
 
-## Where the draft config differs from the mockup
+## Where the config still differs from the mockup
 
-`previews/06`, `07`, `08` show the draft running. `01`–`05` show the mockup. (`08` predates a small header-spacing and sleeping-gauge fix.) The container used a fake game library, a fake media player and demo sensor values.
+The configs are now installed on the laptop (CachyOS, COSMIC 1.x, cosmic-comp 1.11, Waybar 0.16, Eww `0.5.0 d87c2fd` = v0.6.0 tag, wayland only). The second round of edits (panel geometry, covers, brackets, gauges, bar details, mono dock icons) has **not been seen on screen yet**: check it against `.laptop-shots`-style screenshots before trusting it. Operator-side dock changes already made: opacity 0.76, radius 24, size Custom(48), margin 12, `exclusive_zone false`.
 
-### Layout and dock
+### Changed in the second round (verify on the laptop)
 
-| Mockup | Draft config |
+| Area | Change |
 |---|---|
-| Panels 1002px tall, running down beside the dock | 956px, stopping above the dock, because the dock reserves that strip. To match: check whether COSMIC can let the dock stop reserving space (unverified), then set `:height "1002px"` in `eww.yuck` |
-| Card gap 10, padding 14×16 | Gap 8, padding 12×16 |
-| Restyled dock: 76% dark glass, radius 24, monochrome glyphs in tiles, separator after the 3 system buttons, crimson running bars | **Dock not touched.** Today: size 72, opacity 0.15, radius 160, icons `Tela-circle-red-gamer` (red circles). Config under `~/.config/cosmic/com.system76.CosmicPanel.Dock/v1/`. Opacity, size and radius look configurable; the tile styling may not be. Tell the owner what is possible |
-| 20 new wallpapers | **Installer ignores them.** Copy `wallpapers/*.jpg` into the slideshow folder (`~/Pictures/wallpapers`, config `~/.config/cosmic/com.system76.CosmicBackground/v1/all`, 1200 s rotation). Ask whether to add to or replace the 21 old ones |
+| Panels | 1002px tall (y 64 to 1066), card gap 10, card padding 14×16, beside the dock (it no longer reserves space) |
+| Shelf | Short uppercase title on every cover (`games.py` `short_title`), darker bottom gradient, accent border on hover |
+| Hero | Top-left and top-right corner brackets; live subtitle "Session started HH:MM · N h total · Steam" |
+| Steam card | Hairline under the tabs fills over the 9 s rotation (`phase.sh`, 1 s poll); hidden while a tab is held. Deal rows 41px. Valve hardware (Steam Deck, Machine, Frame, Controller, Link, Valve Index) filtered out in `store.py` |
+| Epic | Each row opens its own store page (`/p/<slug>` from `offerMappings` / `catalogNs` / `productSlug`), else the free-games page. The header opens the free-games page |
+| Clock | 72px in class `clk-num` (renamed from `big`, which clashed with `.seg.big`), colon blinks once a second (class toggled from the same 1 s poll). Re-check on screen that all dot rows render |
+| Gauges | Number 38px, model name under each gauge, legend is "— CPU — GPU", sleeping GPU shows `zZ`, "asleep", "saving battery" |
+| Charts and rows | History chart 62px, battery cells 22px, process rows 23px |
+| Network chart | One block with a midline. Upload is drawn hanging from the midline by feeding the graph `100 - up%` (`up_inv`), both directions share one 60 s scale (`down_pct`, `up_inv` from `sys.py`) |
+| Fans | Both fans listed. Fan 2 shows "FAN 2 idle" at rest and the amber "FAN 2 stalled" only when CPU load > 30 % or CPU temp > 70 °C while fan 1 spins |
+| Round 3 | Cover titles wrap at 104px instead of ellipsizing (`games.py` keeps "ENHANCED" for GTA V). Hero title drops edition suffixes (`clean_title`). Steam top sellers / new releases top up from the store search (games only) when the featured list is short after the hardware filter. Bar network rate is "939", "2.1k", "12k", "1.4M". Weather glyph has a gap. `make-mono-icons.sh` recolours every red hex anywhere in each SVG (verify CosmicLauncher in the dock) |
+| Round 4 (text truncation) | The clock and cover titles were not clipped, they were ellipsized: GTK showed "…" for the 72px Doto hour/minute labels and "GTA V ENH…" on covers. Fix: `:show-truncated false` on the clock labels and cover titles, the clock's fixed `:width 150` dropped, and the day / JP / date column set to `:halign "start"` so it takes the remaining width. The same flag is on every label that must never ellipsize (chips, gauge value / caption / model, network speeds and units, meter and disk lines, battery percent, Steam price / sub-price / badge, Epic "left" text, process percent, chart legend). Epic titles, Steam names, process names, hero text, the network label and the kernel string keep `:limit-width` and may ellipsize. Verified on the laptop on 30 Nov 2026 (not in Docker): 72px clock renders in full (18:13, blinking colon, date column fits), cover wraps to "GTA V / ENHANCED", no Eww errors. Other labels were not individually checked at real data lengths |
+| Round 4 (vitals fit) | Right panel was taller than 1002px (Power footer cut off). Clock card trimmed to about the mockup height (~84px: label margins -12px top/bottom, padding 10px). Core gauges now match the mockup order: gauge, chips (temp / GHz, VRAM), then model name; chips pulled up 10px into the empty bottom of the 270° arc and the tick dial 4px closer to the header. Not yet seen on screen: check the Power footer is visible and no Doto digit is clipped by the negative margins (if it is, use -8px). Core/Memory/Storage/Network/Power padding left as is, so if the footer is still cut, trim `.clk-num label` margin or `.line` / `.under` margins first |
+| Top bar | Sunrise launcher glyph; line weather icon (Material Design weather glyphs by condition, night variant after 20:00) and "42°F Cloudy"; compact network rate from `bar.net` next to the Wi-Fi icon; bell and two thin dividers in the status pill; dim "Nothing playing"; occupied-workspace dot; bolder equaliser |
+| Dock icons | `config/dock/make-mono-icons.sh` builds the `Dusk-mono` icon theme (dark tile, faint border, light grey glyph). It does not switch the COSMIC icon theme; the operator sets `icon_theme` |
 
-### Top bar
+### Still different
 
-| Mockup | Draft config |
+| Mockup | Config |
 |---|---|
-| Sunrise launcher icon | Arch glyph, or the old bar's launcher glyph if the installer finds one |
-| 4 numbered workspaces, dots on occupied ones | Only the workspaces Waybar reports; no dots (support unconfirmed) |
-| Line weather icon, "42°F Cloudy" | `wttr.in` emoji icon |
-| CSS equaliser bars | Unicode block characters from `eq.sh` |
-| Thin dividers and a bell in the status pill | No dividers; tray shows only real tray apps |
+| Hero brackets: two (top left, top right). The brief asked for four; the mockup (`<i class="tk a"> <i class="tk b">`) and DESIGN.md have two, and bottom brackets would sit on the title and Play button | Two, as in the mockup |
+| Pulsing "live" dot on the hero | Not done; the kicker only turns green |
+| Mirrored network chart with fill below the line | Upload is a line only. Eww 0.6.0 had no usable `flip-y` here (0.5 rejected it) and GTK3 CSS has no transforms, so the chart is built from two graphs and an inverted series; the area below the upload line is not filled |
+| 4 numbered workspaces, dots on occupied ones | COSMIC workspaces are dynamic and Waybar's `ext/workspaces` lists only existing ones. Not invented. Waybar has no "occupied" class, so every listed inactive workspace gets the dot (COSMIC's trailing empty workspace also gets one) |
+| Bell with notification count | Static bell glyph; COSMIC has no simple CLI for the count. Click opens `cosmic-settings notifications` (unverified) |
+| CSS equaliser bars (animated heights) | Unicode block characters from `eq.sh`; GTK3 CSS in Waybar cannot animate heights |
 | Meters: label left, value right, fill under | One text string with a background fill in 5% steps |
-| Compact network rate (`2.1k`) | Waybar's built-in format (`0.0B/s`). The sampler already provides `bar.net`, unused |
-
-### Left panel (game deck)
-
-| Mockup | Draft config |
-|---|---|
-| Corner brackets on the hero card, pulsing "live" dot | Neither; the live kicker only turns green |
-| Live subtitle "Session started 14:43 · 87 h total · Steam" | "87 h total · Steam" |
-| Short uppercase titles on shelf covers, hover border | Title only when art is missing; no hover border |
-| Steam tab progress hairline | None. Tabs rotate every 9 s; clicking holds a tab (matches `DESIGN.md`) |
-| Deal rows 41px | 35px min height |
-| Each Epic row looks clickable | The whole Epic card opens the free-games page |
-
-### Right panel (vitals)
-
-| Mockup | Draft config |
-|---|---|
-| Clock 72px, blinking colon | 62px, static |
-| Gauge ticks light up with the value, values animate | Static tick image; number 36px instead of 38 |
-| Model names under each gauge | Moved into the history chart legend |
-| Sleeping GPU chip "saving battery" | "power off". Prefer the mockup's wording |
-| History chart 62px, always full | 46px, fills from the right over the first 60 s |
-| One mirrored network chart (down above, up below) | Two stacked charts, each auto-scaled (Eww 0.5 rejected `flip-y`) |
-| Battery cells 22px, process rows 23px | 18px, 22px |
+| Gauge ticks light up with the value, values animate | Static tick image |
 | Grain texture on the glass, eased transitions | None |
+| History chart always full | Fills from the right over the first 60 s |
+| Dock: separator after the 3 system buttons, crimson running bars | Not controllable from here; tile, border and glyph colours come from `Dusk-mono` |
+| 20 new wallpapers | **Installer ignores them.** Copy `wallpapers/*.jpg` into the slideshow folder (`~/Pictures/wallpapers`, config `~/.config/cosmic/com.system76.CosmicBackground/v1/all`, 1200 s rotation). Ask whether to add to or replace the 21 old ones |
+| Memory and disk cell thresholds from `dusk.json` | Hard-coded in `eww.yuck` |
 
 ## Known weak spots in the draft (check these)
 

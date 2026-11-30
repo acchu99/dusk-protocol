@@ -17,7 +17,7 @@
   // ---- left: where you are ----
   "group/home": { "orientation": "horizontal", "modules": ["custom/launcher", "ext/workspaces"] },
   "custom/launcher": {
-    "format": "",
+    "format": "󰖜",
     "tooltip-format": "Apps",
     "on-click": "cosmic-app-library",
     "on-click-right": "cosmic-launcher"
@@ -62,20 +62,25 @@
   // ---- right: machine state ----
   "group/status": {
     "orientation": "horizontal",
-    "modules": ["tray", "custom/cpu", "custom/gpu", "custom/ram", "network", "pulseaudio", "battery", "custom/updates"]
+    "modules": ["tray", "custom/bell", "custom/sep1", "custom/cpu", "custom/gpu", "custom/ram", "custom/sep2", "network", "custom/net", "pulseaudio", "battery", "custom/updates"]
   },
   "tray": { "icon-size": 16, "spacing": 10 },
+  // static bell (COSMIC has no notification-count CLI); thin dividers are empty-looking labels styled in style.css
+  "custom/bell": { "format": "󰂜", "tooltip": false, "on-click": "cosmic-settings notifications" },
+  "custom/sep1": { "format": " ", "tooltip": false },
+  "custom/sep2": { "format": " ", "tooltip": false },
   "custom/cpu": { "exec": "~/.config/dusk/scripts/bar.sh cpu", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
   "custom/gpu": { "exec": "~/.config/dusk/scripts/bar.sh gpu", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
   "custom/ram": { "exec": "~/.config/dusk/scripts/bar.sh ram", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
   "network": {
-    "format-wifi": " {bandwidthDownBytes}",
-    "format-ethernet": " {bandwidthDownBytes}",
+    "format-wifi": "",
+    "format-ethernet": "",
     "format-disconnected": " offline",
     "tooltip-format": "{essid} {ipaddr}",
     "interval": 3,
     "on-click": "cosmic-settings network"
   },
+  "custom/net": { "exec": "~/.config/dusk/scripts/bar.sh net", "return-type": "json", "interval": 2, "tooltip": false, "on-click": "cosmic-settings network" },
   "pulseaudio": {
     "format": "{icon} {volume}",
     "format-muted": " mute",

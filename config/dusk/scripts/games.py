@@ -197,6 +197,32 @@ def hours(mins):
     return f"{mins // 60} h" if mins >= 60 else f"{mins} m" if mins else "new"
 
 
+EDITION = re.compile(r"^(remaster(ed)?|enhanced( edition)?|(.+ )?(game of the year|complete|definitive|deluxe|ultimate|gold|goty|anniversary|special|legendary|collector['\u2019]?s) edition|director['\u2019]?s cut)$", re.I)
+
+
+def clean_title(t):
+    """Drop a trailing edition suffix: 'The Witcher 3: Wild Hunt \u2014 Remastered' -> 'The Witcher 3: Wild Hunt'."""
+    t = re.sub("[\u2122\u00ae\u00a9]", "", t).strip()
+    for sep in (" \u2014 ", " \u2013 ", " - ", ": "):
+        head, s, tail = t.rpartition(sep)
+        if s and head and EDITION.match(tail.strip()):
+            return head.strip()
+    m = re.match(r"^(.+?)\s+((?:enhanced|game of the year|complete|definitive|ultimate|gold|goty|legendary|special|deluxe|anniversary) edition|director['\u2019]?s cut)$", t, re.I)
+    return m.group(1) if m else t
+
+
+def short_title(t):
+    """Short uppercase cover label: AC ODYSSEY, GTA V, GOD OF WAR."""
+    t = clean_title(t)
+    t = re.sub(r"grand theft auto", "GTA", t, flags=re.I)
+    t = re.sub(r"assassin['\u2019]?s creed", "AC", t, flags=re.I)
+    t = re.split(r"\s[:\-\u2013\u2014]\s|:\s", t)[0].strip().upper()
+    t = re.sub(r"\s+(ENHANCED EDITION|REMASTERED|EDITION|DEFINITIVE|COMPLETE|GAME OF THE YEAR)\b.*$", "", t)
+    if len(t) > 20:
+        t = t[:20].rsplit(" ", 1)[0]
+    return t
+
+
 def span(sec):
     h, m = int(sec // 3600), int(sec % 3600 // 60)
     return f"{h} H {m:02d} M" if h else f"{m} M"
@@ -216,16 +242,16 @@ def main():
     is_live = h["key"] in live
     store = h["src"].title()
     hero = {
-        "title": h["title"], "live": is_live, "uri": h["uri"],
+        "title": clean_title(h["title"]), "live": is_live, "uri": h["uri"],
         "kicker": f"NOW PLAYING · {span(live[h['key']])}" if is_live else "JUMP BACK IN",
-        "sub": f"{hours(h['mins'])} total · {store}" if is_live else f"Played {ago(h['last'])} · {hours(h['mins'])} total · {store}",
+        "sub": f"Session started {time.strftime('%H:%M', time.localtime(time.time() - live[h['key']]))} · {hours(h['mins'])} total · {store}" if is_live else f"Played {ago(h['last'])} · {hours(h['mins'])} total · {store}",
         "cover": link(h["wide"], h["key"] + "-wide") or FALLBACK,
     }
     n = int(c.get("shelf_size", 3))
     shelf = []
     for g in games[1:1 + n]:
         cover = link(g["tall"], g["key"] + "-tall")
-        shelf.append({"title": g["title"], "src": g["src"], "hours": hours(g["mins"]), "ago": ago(g["last"]),
+        shelf.append({"title": g["title"], "short": short_title(g["title"]), "src": g["src"], "hours": hours(g["mins"]), "ago": ago(g["last"]),
                       "cover": cover or FALLBACK, "art": bool(cover), "uri": g["uri"]})
     extra = len(games) - 1 - len(shelf)
     print(json.dumps({"count": len(games), "label": f"{len(games)} installed", "more": f"+{extra} more" if extra > 0 else "",

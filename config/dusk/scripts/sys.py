@@ -74,12 +74,12 @@ def hjoin(n, rate=False):
 
 
 def short_rate(n):
-    """Compact rate for the top bar: 2.1k, 1.2M."""
-    if n >= 1 << 20:
-        return f"{n / (1 << 20):.1f}M"
-    if n >= 1 << 10:
-        return f"{n / (1 << 10):.0f}k" if n >= 10 << 10 else f"{n / (1 << 10):.1f}k"
-    return f"{n:.0f}B"
+    """Compact rate for the top bar: 939, 2.1k, 12k, 1.4M."""
+    if n >= 1000 * 1000:
+        return f"{n / 1e6:.1f}M" if n < 10e6 else f"{n / 1e6:.0f}M"
+    if n >= 1000:
+        return f"{n / 1e3:.1f}k" if n < 10e3 else f"{n / 1e3:.0f}k"
+    return f"{n:.0f}"
 
 
 def hwmon(name):
@@ -101,6 +101,7 @@ class Sampler:
         self.ssid_cache = (0, "")
         self.mem_top = ("", 0)
         self.n = 0
+        self.net_hist = []
         self.temp_dir = hwmon(conf["coretemp_hwmon"])
         self.fan_dir = hwmon(conf["fan_hwmon"])
         self.temp_file = self._package_temp()
@@ -338,12 +339,14 @@ class Sampler:
             self.mem_top = self.top_mem()
         r_rate, w_rate = self.io(dt)
         ifname, down, up = self.net(dt)
+        self.net_hist = (self.net_hist + [max(down, up)])[-30:]       # 30 samples = the chart's 60 s
+        net_scale = max(4096, max(self.net_hist))
         bat = self.battery()
         up_s = float(rd("/proc/uptime", "0").split()[0])
         load1 = rd("/proc/loadavg", "0").split()[0]
         return build(c, th, dict(
             cpu=cpu_pct, cpu_t=cpu_t, ghz=ghz, gpu=g, f1=f1, f2=f2, used=used, total=total, swap=swap,
-            mem_top=self.mem_top, disks=self.disks(), r=r_rate, w=w_rate, ifname=ifname, down=down, up=up,
+            mem_top=self.mem_top, disks=self.disks(), r=r_rate, w=w_rate, ifname=ifname, down=down, up=up, net_scale=net_scale,
             ssid=self.ssid(ifname) if ifname else "", ip=self.ip(ifname) if ifname else "",
             bat=bat, up_s=up_s, load=load1, procs=procs, kernel=self.kernel))
 
@@ -367,7 +370,8 @@ def build(c, th, v):
     gpu_t = round(g[1]) if awake else 0
     vram = g[2] if awake else 0
     f1, f2 = v["f1"], v["f2"]
-    stalled = f2 == 0 and (f1 or 0) > 0          # fan 2 reads 0 while fan 1 spins: warn, never "off"
+    # Fan 2 is dead (always 0 rpm). Calm "idle" at rest; the warning only when the machine is working.
+    stalled = f2 == 0 and (f1 or 0) > 0 and (cpu > 30 or v["cpu_t"] > 70)
     core_alarm = v["cpu_t"] >= th["temp"][1] or (awake and gpu_t >= th["temp"][1])
     cpu_lvl, gpu_lvl, ram_lvl = lvl(cpu, th["load"]), lvl(gpu_pct, th["load"]), lvl(mem_pct, th["ram"])
     temp_state = "THERMAL LIMIT" if core_alarm else "running warm" if max(v["cpu_t"], gpu_t) >= th["temp"][0] else "cool"
@@ -383,6 +387,7 @@ def build(c, th, v):
     else:
         bat = {"present": False, "pct": 0, "lit": 0, "lvl": "g", "text": "No battery", "alarm": False}
 
+    ns = max(v.get("net_scale", 0), v["down"], v["up"], 4096)
     d_v, d_u = human(v["down"], True)
     u_v, u_u = human(v["up"], True)
     used_g, total_g = v["used"] / (1 << 30), v["total"] / (1 << 30)
@@ -409,7 +414,9 @@ def build(c, th, v):
         "disks": v["disks"],
         "io": f"R {hjoin(v['r'], True)} · W {hjoin(v['w'], True)}",
         "net": {"up_": bool(v["ifname"]), "label": " · ".join(x for x in (v["ssid"], v["ip"]) if x) or "offline",
-                "down": d_v, "down_u": d_u, "up": u_v, "up_u": u_u, "down_raw": round(v["down"]), "up_raw": round(v["up"])},
+                "down": d_v, "down_u": d_u, "up": u_v, "up_u": u_u, "down_raw": round(v["down"]), "up_raw": round(v["up"]),
+                # one scale for both directions; upload is inverted so a plain graph draws it hanging from the midline
+                "down_pct": round(100 * v["down"] / ns), "up_inv": 100 - round(100 * v["up"] / ns)},
         "bat": bat,
         "uptime": uptime(v["up_s"]), "load": v["load"], "kernel": v["kernel"],
         "bar": {"cpu": meter("CPU", cpu, cpu_lvl), "gpu": meter("GPU", gpu_pct, gpu_lvl, None if awake else "zZ", not awake),
