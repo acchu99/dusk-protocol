@@ -1,0 +1,21 @@
+# Dusk Protocol: side panels (Eww). Replaces waybar-left.service and conky.service.
+# Same pattern as the old units: wait 2 s after the session is up, restart on crash.
+[Unit]
+Description=Dusk Protocol side panels (Eww game deck + vitals)
+PartOf=graphical-session.target
+After=graphical-session.target cosmic-session.target dusk-sys.service
+Wants=dusk-sys.service
+Requisite=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sleep 2
+ExecStart=@EWW@ --config %h/.config/dusk/eww daemon --no-daemonize
+ExecStartPost=/bin/sh -c 'for i in 1 2 3 4 5 6 7 8 9 10 11 12; do @EWW@ --config %h/.config/dusk/eww ping >/dev/null 2>&1 && break; sleep 0.5; done; exec @EWW@ --config %h/.config/dusk/eww open-many deck vitals'
+ExecStop=@EWW@ --config %h/.config/dusk/eww kill
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

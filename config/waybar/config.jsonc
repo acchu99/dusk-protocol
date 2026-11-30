@@ -1,0 +1,112 @@
+// Dusk Protocol: Waybar top bar. Three floating islands (left, centre, right).
+// Scripts live in ~/.config/dusk/scripts. Design reference: DESIGN.md.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "margin-top": 10,
+  "margin-left": 14,
+  "margin-right": 14,
+  "spacing": 8,
+  "exclusive": true,
+
+  "modules-left": ["group/home", "custom/weather"],
+  "modules-center": ["group/media"],
+  "modules-right": ["group/status", "group/time"],
+
+  // ---- left: where you are ----
+  "group/home": { "orientation": "horizontal", "modules": ["custom/launcher", "ext/workspaces"] },
+  "custom/launcher": {
+    "format": "",
+    "tooltip-format": "Apps",
+    "on-click": "cosmic-app-library",
+    "on-click-right": "cosmic-launcher"
+  },
+  "ext/workspaces": {
+    "format": "{name}",
+    "all-outputs": true,
+    "sort-by": "id",
+    "on-click": "activate"
+  },
+  "custom/weather": {
+    "exec": "~/.config/dusk/scripts/weather.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "escape": false
+  },
+
+  // ---- centre: the music ----
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["custom/eq", "custom/nowplaying", "custom/prev", "custom/playpause", "custom/next"]
+  },
+  "custom/eq": { "exec": "~/.config/dusk/scripts/eq.sh", "tooltip": false },
+  "custom/nowplaying": {
+    "exec": "~/.config/dusk/scripts/media.sh",
+    "return-type": "json",
+    "interval": 2,
+    "escape": false,
+    "tooltip": false,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/prev": { "format": "", "tooltip": false, "on-click": "playerctl previous" },
+  "custom/playpause": {
+    "exec": "playerctl status 2>/dev/null | grep -q Playing && echo '' || echo ''",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/next": { "format": "", "tooltip": false, "on-click": "playerctl next" },
+
+  // ---- right: machine state ----
+  "group/status": {
+    "orientation": "horizontal",
+    "modules": ["tray", "custom/cpu", "custom/gpu", "custom/ram", "network", "pulseaudio", "battery", "custom/updates"]
+  },
+  "tray": { "icon-size": 16, "spacing": 10 },
+  "custom/cpu": { "exec": "~/.config/dusk/scripts/bar.sh cpu", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
+  "custom/gpu": { "exec": "~/.config/dusk/scripts/bar.sh gpu", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
+  "custom/ram": { "exec": "~/.config/dusk/scripts/bar.sh ram", "return-type": "json", "interval": 2, "escape": false, "tooltip": false },
+  "network": {
+    "format-wifi": " {bandwidthDownBytes}",
+    "format-ethernet": " {bandwidthDownBytes}",
+    "format-disconnected": " offline",
+    "tooltip-format": "{essid} {ipaddr}",
+    "interval": 3,
+    "on-click": "cosmic-settings network"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}",
+    "format-muted": " mute",
+    "format-icons": { "default": ["", "", ""] },
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "cosmic-settings sound",
+    "scroll-step": 5
+  },
+  "battery": {
+    "format": "{icon} {capacity}",
+    "format-charging": " {capacity}",
+    "format-icons": ["", "", "", "", ""],
+    "states": { "warning": 40, "critical": 20 },
+    "interval": 30,
+    "tooltip-format": "{timeTo}"
+  },
+  "custom/updates": {
+    "exec": "~/.config/dusk/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "on-click": "cosmic-term -- bash -c 'sudo pacman -Syu; read -p Done'"
+  },
+
+  // ---- far right: time and power ----
+  "group/time": { "orientation": "horizontal", "modules": ["clock#date", "clock#time", "custom/power"] },
+  "clock#date": {
+    "format": "{:%a %d %b}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "interval": 60,
+    "on-click": "cosmic-settings date-time"
+  },
+  "clock#time": { "format": "{:%H:%M}", "tooltip": false, "interval": 15, "on-click": "cosmic-settings date-time" },
+  "custom/power": { "format": "", "tooltip-format": "Power menu", "on-click": "cosmic-osd shutdown" }
+}

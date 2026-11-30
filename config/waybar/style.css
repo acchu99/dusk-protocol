@@ -1,0 +1,176 @@
+/* Dusk Protocol: Waybar top bar (GTK3 CSS). Tokens mirror DESIGN.md. */
+@define-color accent #E1152C;
+@define-color hot #FF4D5E;
+@define-color cream #F3ECE2;
+@define-color muted #ADA39D;
+@define-color dim #766D69;
+@define-color warn #FFB547;
+@define-color glass rgba(13, 11, 15, 0.76);
+@define-color stroke rgba(255, 240, 228, 0.09);
+@define-color cell rgba(255, 240, 228, 0.12);
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+window#waybar { background: transparent; color: @cream; }
+tooltip { background: rgba(13, 11, 15, 0.95); border: 1px solid @stroke; border-radius: 10px; }
+tooltip label { color: @cream; }
+
+/* the islands */
+#home, #custom-weather, #media, #status, #time {
+  background: @glass;
+  border: 1px solid @stroke;
+  border-radius: 21px;
+  padding: 0 14px;
+}
+
+/* ---- left ---- */
+#home { padding: 0 8px 0 6px; }
+#custom-launcher {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 16px;
+  color: #ffffff;
+  background: @accent;
+  border-radius: 15px;
+  min-width: 30px;
+  margin: 5px 8px 5px 0;
+  padding: 0 2px 0 0;
+}
+#workspaces button {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  font-weight: 600;
+  color: @dim;
+  background: transparent;
+  border-radius: 8px;
+  min-width: 24px;
+  padding: 0;
+  margin: 9px 2px;
+}
+#workspaces button:hover { color: @cream; background: rgba(255, 240, 228, 0.07); }
+#workspaces button.active { color: #ffffff; background: @accent; min-width: 34px; }
+#workspaces button.urgent { color: @warn; }
+#custom-weather { font-weight: 500; }
+
+/* ---- centre ---- */
+#media { padding: 0 8px 0 14px; }
+#custom-eq { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; color: @hot; margin-right: 10px; letter-spacing: 1px; }
+#custom-nowplaying {
+  font-size: 12.5px;
+  min-width: 214px;
+  margin-right: 8px;
+  padding-bottom: 7px;
+  background-image: linear-gradient(@cream, @cream), linear-gradient(@cell, @cell);
+  background-repeat: no-repeat;
+  background-position: 0 30px, 0 30px;
+  background-size: 0% 2px, 100% 2px;
+}
+#custom-nowplaying.stopped { color: @muted; }
+#custom-prev, #custom-next, #custom-playpause {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  color: @muted;
+  min-width: 26px;
+  border-radius: 13px;
+  margin: 8px 1px;
+}
+#custom-playpause { color: @cream; background: rgba(255, 240, 228, 0.1); min-width: 30px; border-radius: 15px; margin: 6px 3px; }
+#custom-prev:hover, #custom-next:hover { color: @cream; }
+
+/* ---- right ---- */
+#tray { margin-right: 10px; }
+#custom-cpu, #custom-gpu, #custom-ram {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 60px;
+  margin: 0 6px;
+  padding-bottom: 6px;
+  background-image: linear-gradient(@cream, @cream), linear-gradient(@cell, @cell);
+  background-repeat: no-repeat;
+  background-position: 0 30px, 0 30px;
+  background-size: 0% 3px, 100% 3px;
+}
+#custom-cpu.warn, #custom-gpu.warn, #custom-ram.warn { color: @warn; background-image: linear-gradient(@warn, @warn), linear-gradient(@cell, @cell); }
+#custom-cpu.hot, #custom-gpu.hot, #custom-ram.hot { color: @hot; background-image: linear-gradient(@hot, @hot), linear-gradient(@cell, @cell); }
+#custom-gpu.asleep, #custom-cpu.asleep, #custom-ram.asleep { color: @dim; }
+#custom-cpu.p5, #custom-gpu.p5, #custom-ram.p5 { background-size: 5% 3px, 100% 3px; }
+#custom-nowplaying.p5 { background-size: 5% 2px, 100% 2px; }
+#custom-cpu.p10, #custom-gpu.p10, #custom-ram.p10 { background-size: 10% 3px, 100% 3px; }
+#custom-nowplaying.p10 { background-size: 10% 2px, 100% 2px; }
+#custom-cpu.p15, #custom-gpu.p15, #custom-ram.p15 { background-size: 15% 3px, 100% 3px; }
+#custom-nowplaying.p15 { background-size: 15% 2px, 100% 2px; }
+#custom-cpu.p20, #custom-gpu.p20, #custom-ram.p20 { background-size: 20% 3px, 100% 3px; }
+#custom-nowplaying.p20 { background-size: 20% 2px, 100% 2px; }
+#custom-cpu.p25, #custom-gpu.p25, #custom-ram.p25 { background-size: 25% 3px, 100% 3px; }
+#custom-nowplaying.p25 { background-size: 25% 2px, 100% 2px; }
+#custom-cpu.p30, #custom-gpu.p30, #custom-ram.p30 { background-size: 30% 3px, 100% 3px; }
+#custom-nowplaying.p30 { background-size: 30% 2px, 100% 2px; }
+#custom-cpu.p35, #custom-gpu.p35, #custom-ram.p35 { background-size: 35% 3px, 100% 3px; }
+#custom-nowplaying.p35 { background-size: 35% 2px, 100% 2px; }
+#custom-cpu.p40, #custom-gpu.p40, #custom-ram.p40 { background-size: 40% 3px, 100% 3px; }
+#custom-nowplaying.p40 { background-size: 40% 2px, 100% 2px; }
+#custom-cpu.p45, #custom-gpu.p45, #custom-ram.p45 { background-size: 45% 3px, 100% 3px; }
+#custom-nowplaying.p45 { background-size: 45% 2px, 100% 2px; }
+#custom-cpu.p50, #custom-gpu.p50, #custom-ram.p50 { background-size: 50% 3px, 100% 3px; }
+#custom-nowplaying.p50 { background-size: 50% 2px, 100% 2px; }
+#custom-cpu.p55, #custom-gpu.p55, #custom-ram.p55 { background-size: 55% 3px, 100% 3px; }
+#custom-nowplaying.p55 { background-size: 55% 2px, 100% 2px; }
+#custom-cpu.p60, #custom-gpu.p60, #custom-ram.p60 { background-size: 60% 3px, 100% 3px; }
+#custom-nowplaying.p60 { background-size: 60% 2px, 100% 2px; }
+#custom-cpu.p65, #custom-gpu.p65, #custom-ram.p65 { background-size: 65% 3px, 100% 3px; }
+#custom-nowplaying.p65 { background-size: 65% 2px, 100% 2px; }
+#custom-cpu.p70, #custom-gpu.p70, #custom-ram.p70 { background-size: 70% 3px, 100% 3px; }
+#custom-nowplaying.p70 { background-size: 70% 2px, 100% 2px; }
+#custom-cpu.p75, #custom-gpu.p75, #custom-ram.p75 { background-size: 75% 3px, 100% 3px; }
+#custom-nowplaying.p75 { background-size: 75% 2px, 100% 2px; }
+#custom-cpu.p80, #custom-gpu.p80, #custom-ram.p80 { background-size: 80% 3px, 100% 3px; }
+#custom-nowplaying.p80 { background-size: 80% 2px, 100% 2px; }
+#custom-cpu.p85, #custom-gpu.p85, #custom-ram.p85 { background-size: 85% 3px, 100% 3px; }
+#custom-nowplaying.p85 { background-size: 85% 2px, 100% 2px; }
+#custom-cpu.p90, #custom-gpu.p90, #custom-ram.p90 { background-size: 90% 3px, 100% 3px; }
+#custom-nowplaying.p90 { background-size: 90% 2px, 100% 2px; }
+#custom-cpu.p95, #custom-gpu.p95, #custom-ram.p95 { background-size: 95% 3px, 100% 3px; }
+#custom-nowplaying.p95 { background-size: 95% 2px, 100% 2px; }
+#custom-cpu.p100, #custom-gpu.p100, #custom-ram.p100 { background-size: 100% 3px, 100% 3px; }
+#custom-nowplaying.p100 { background-size: 100% 2px, 100% 2px; }
+#network, #pulseaudio, #battery {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12.5px;
+  font-weight: 500;
+  margin: 0 6px;
+}
+#network { margin-left: 12px; }
+#battery.warning:not(.charging) { color: @warn; }
+#battery.critical:not(.charging) { color: @hot; }
+#custom-updates {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+  font-weight: 600;
+  color: @warn;
+  background: rgba(255, 181, 71, 0.13);
+  border-radius: 12px;
+  padding: 0 9px;
+  margin: 9px 0 9px 6px;
+}
+
+/* ---- far right ---- */
+#time { padding: 0 6px 0 14px; }
+#clock.date { color: @muted; font-size: 12.5px; margin-right: 10px; }
+#clock.time { font-family: "Oxanium", "Inter"; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; margin-right: 10px; }
+#custom-power {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  color: @hot;
+  background: rgba(225, 21, 44, 0.16);
+  border-radius: 15px;
+  min-width: 30px;
+  margin: 5px 0;
+}
+#custom-power:hover { background: @accent; color: #ffffff; }

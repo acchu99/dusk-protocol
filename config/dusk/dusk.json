@@ -1,0 +1,25 @@
+{
+  "cpu_name": "i7-7700HQ",
+  "gpu_name": "GTX 1050 Ti",
+  "gpu_pci": "0000:01:00.0",
+  "gpu_vram_mib": 4096,
+  "coretemp_hwmon": "coretemp",
+  "fan_hwmon": "hp",
+  "disks": [
+    { "name": "System", "path": "/" },
+    { "name": "Games HDD", "path": "/run/media/USER/GAMES-DISK" }
+  ],
+  "net_interface": "auto",
+  "battery": "auto",
+  "steam_root": "~/.local/share/Steam",
+  "heroic_config": "~/.config/heroic",
+  "shelf_size": 3,
+  "store_rows": 8,
+  "store_country": "us",
+  "thresholds": {
+    "load": [60, 85],
+    "temp": [70, 88],
+    "ram": [70, 88],
+    "battery": [40, 20]
+  }
+}

@@ -1,0 +1,19 @@
+# macOS / editors
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# test rig output (screenshots and logs from config/test/run.sh)
+config/test/out/
+
+# logs, temp files, local secrets and agent settings
+*.log
+*.tmp
+.env
+.env.*
+.claude/settings.local.json

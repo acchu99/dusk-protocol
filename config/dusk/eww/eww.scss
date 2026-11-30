@@ -1,0 +1,136 @@
+// Dusk Protocol: Eww panel styles (GTK3 CSS). Tokens mirror DESIGN.md.
+$accent: #E1152C;
+$hot: #FF4D5E;
+$text: #F3ECE2;
+$muted: #ADA39D;
+$dim: #766D69;
+$moon: #9FB4FF;
+$ok: #7FDCA8;
+$warn: #FFB547;
+$glass: rgba(13, 11, 15, 0.76);
+$well: rgba(255, 240, 228, 0.045);
+$stroke: rgba(255, 240, 228, 0.09);
+$cell: rgba(255, 240, 228, 0.09);
+$ui: "Inter", "Noto Sans", sans-serif;
+$mono: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+$disp: "Oxanium", "Inter", sans-serif;
+$dot: "Doto", "Oxanium", monospace;
+
+* { all: unset; }
+window, .background { background-color: transparent; }
+tooltip { background-color: rgba(13, 11, 15, 0.95); border: 1px solid $stroke; border-radius: 8px; }
+tooltip label { color: $text; font-family: $ui; font-size: 12px; padding: 4px 8px; }
+
+.col { font-family: $ui; font-size: 13px; color: $text; }
+.card { background-color: $glass; border: 1px solid $stroke; border-radius: 18px; padding: 12px 16px; }
+.card.alarm { border-color: rgba(255, 77, 94, 0.65); box-shadow: inset 0 0 0 1px rgba(255, 77, 94, 0.25); }
+
+// section header
+.hd { min-height: 18px; margin-bottom: 10px; }
+.hd-ico { font-family: $mono; font-size: 14px; color: $hot; }
+.hd-lbl { font-family: $mono; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: $muted; }
+.aux { font-family: $mono; font-size: 11px; color: $dim; }
+.aux.warn, .warn { color: $warn; }
+.aux.hot, .hot { color: $hot; }
+
+.chip { font-family: $mono; font-size: 11px; font-weight: 600; color: $muted; background-color: $well; border-radius: 6px; padding: 3px 7px; }
+.chip.ok { color: $ok; background-color: rgba(127, 220, 168, 0.12); }
+.chip.off { color: $dim; }
+.chip.warn { color: $warn; background-color: rgba(255, 181, 71, 0.14); }
+.chip.hot { color: #ffffff; background-color: $accent; }
+
+// ---------- game deck ----------
+.hero { border-radius: 13px; border: 1px solid $stroke; background-color: #1b1420; background-size: cover; background-position: center; }
+.hero-in { padding: 0 14px 12px 14px; }
+.kicker { font-family: $mono; font-size: 10px; font-weight: 600; letter-spacing: 2px; color: $hot; margin-bottom: 5px; }
+.kicker.live { color: $ok; }
+.hero-title { font-family: $disp; font-size: 19px; font-weight: 600; margin-bottom: 3px; }
+.hero-sub { font-size: 12px; color: $muted; }
+.playbtn { font-family: $mono; font-size: 16px; color: #ffffff; background-color: $accent; border-radius: 23px; min-width: 46px; min-height: 46px; box-shadow: 0 0 0 5px rgba(225, 21, 44, 0.2); margin: 5px; padding-left: 3px; }
+.shelf { margin-top: 12px; }
+.cover { border-radius: 10px; border: 1px solid $stroke; background-color: #1b1420; background-size: cover; background-position: center; }
+.src { font-family: $mono; font-size: 9px; font-weight: 600; color: $muted; background-color: rgba(10, 8, 12, 0.72); border-radius: 4px; padding: 2px 5px; margin: 6px; }
+.cover-title { font-family: $disp; font-size: 12px; font-weight: 700; margin: 0 8px 8px 8px; }
+.cover-meta { margin-top: 6px; font-family: $mono; font-size: 11px; color: $dim; }
+
+.rowl { min-height: 31px; }
+.rowl-n { font-size: 13.5px; font-weight: 500; }
+.rowl.soon .rowl-n { color: $muted; }
+.rowl-x { font-family: $mono; font-size: 11.5px; color: $muted; }
+.sub { margin: 5px 0 1px 0; font-family: $mono; font-size: 10px; letter-spacing: 2px; color: $dim; }
+.rule { min-height: 1px; background-color: $stroke; }
+
+.tabs { background-color: $well; border-radius: 8px; padding: 2px; }
+.tab { font-family: $ui; font-size: 11.5px; font-weight: 500; color: $muted; border-radius: 6px; padding: 3px 9px; }
+.tab.on { background-color: rgba(255, 240, 228, 0.12); color: $text; }
+.tab:hover { color: $text; }
+.deal { min-height: 35px; border-bottom: 1px solid rgba(255, 240, 228, 0.05); }
+.badge { font-family: $mono; font-size: 11.5px; font-weight: 700; min-width: 48px; border-radius: 6px; padding: 3px 0; background-color: $well; color: $muted; }
+.badge.b2 { background-color: rgba(225, 21, 44, 0.16); color: $hot; }
+.badge.b3 { background-color: $accent; color: #ffffff; }
+.badge.rk { min-width: 22px; background-color: transparent; color: $dim; font-size: 13px; }
+.deal-n { font-size: 13.5px; font-weight: 500; }
+.deal-sub { font-family: $mono; font-size: 10px; color: $dim; }
+.deal-sub.was { text-decoration-line: line-through; }
+.deal-sub.off { color: $hot; }
+.deal-now { font-family: $mono; font-size: 13px; font-weight: 600; }
+.foot { font-family: $mono; font-size: 10.5px; color: $dim; padding-top: 8px; }
+
+// ---------- vitals ----------
+.clk { padding: 8px 16px; }
+.big { font-family: $dot; font-size: 62px; font-weight: 900; }
+.colon { margin: 0 7px 0 5px; }
+.dot { min-width: 8px; min-height: 8px; background-color: $hot; }
+.day { font-family: $mono; font-size: 12px; font-weight: 600; letter-spacing: 3px; }
+.jp { font-family: "DotGothic16", "Noto Sans CJK JP", $mono; font-size: 14px; color: $dim; }
+.date { font-size: 13px; color: $muted; }
+
+.ticks { background-repeat: no-repeat; background-position: center; background-size: 132px 132px; }
+.g-track { color: $cell; background-color: transparent; margin: 9px; }
+.g-val { color: $text; background-color: transparent; margin: 9px; }
+.g-val.warn { color: $warn; }
+.g-val.hot { color: $hot; }
+.g-num { font-family: $disp; font-size: 36px; font-weight: 600; }
+.g-num.warn { color: $warn; }
+.g-num.hot { color: $hot; }
+.g-num.zz { font-size: 24px; color: $muted; }
+.g-pct { font-family: $disp; font-size: 14px; font-weight: 500; color: $muted; margin: 0 0 6px 1px; }
+.g-cap { font-family: $mono; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: $muted; margin-top: 2px; }
+.meta { margin-top: -6px; }
+
+.hist { background-color: $well; border-radius: 8px; margin-top: 9px; }
+.h-cpu { color: $text; background-color: rgba(243, 236, 226, 0.12); margin-top: 26px; }
+.h-gpu { color: $moon; background-color: transparent; margin-top: 26px; }
+.legend { font-family: $mono; font-size: 9.5px; color: $dim; padding: 14px 8px 0 8px; }
+.lg-gpu { color: $moon; }
+.lg-cpu { color: $muted; }
+.kv { margin-top: 9px; }
+.procs { margin-top: 7px; }
+.proc { min-height: 22px; font-family: $mono; font-size: 11.5px; }
+.proc-n { color: $muted; }
+.proc-b trough { min-height: 3px; border-radius: 2px; background-color: $cell; }
+.proc-b progress { min-height: 3px; border-radius: 2px; background-color: $muted; }
+
+.seg { min-height: 12px; }
+.c { border-radius: 2px; background-color: $cell; min-height: 12px; }
+.c.on { background-color: $text; }
+.c.on.w { background-color: $warn; }
+.c.on.h { background-color: $hot; }
+.c.on.g { background-color: $ok; }
+.seg.big, .seg.big .c { min-height: 18px; border-radius: 3px; }
+.line { margin-bottom: 6px; }
+.line-n { font-size: 13px; font-weight: 500; }
+.line-x { font-family: $mono; font-size: 11.5px; color: $muted; }
+.line-pc { font-family: $disp; font-size: 17px; font-weight: 600; }
+.under { margin-top: 7px; font-family: $mono; font-size: 11px; color: $dim; }
+
+.sp { min-height: 27px; }
+.sp-ico { font-family: $mono; font-size: 12px; color: $muted; }
+.sp-v { font-family: $disp; font-size: 19px; font-weight: 600; }
+.sp-u { font-family: $mono; font-size: 10.5px; color: $dim; margin-bottom: 2px; }
+.sp.moon .sp-v, .sp.moon .sp-ico { color: $moon; }
+.netch { background-color: $well; border-radius: 8px; }
+.n-down { color: $text; background-color: rgba(243, 236, 226, 0.14); }
+.n-up { color: $moon; background-color: rgba(159, 180, 255, 0.14); }
+
+.bat-pc { font-family: $disp; font-size: 26px; font-weight: 600; }

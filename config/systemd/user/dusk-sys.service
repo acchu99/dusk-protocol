@@ -1,0 +1,17 @@
+# Dusk Protocol: system sampler. Writes $XDG_RUNTIME_DIR/dusk/sys.json every 2 s
+# for the Eww panels and the Waybar micro-meters.
+[Unit]
+Description=Dusk Protocol system sampler
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=@PYTHON@ %h/.config/dusk/scripts/sys.py
+Restart=always
+RestartSec=2
+Nice=5
+
+[Install]
+WantedBy=graphical-session.target
