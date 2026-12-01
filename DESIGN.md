@@ -53,7 +53,7 @@ Optional: **adaptive accent**. Every wallpaper carries its own accent colour in 
 | Role | Font | Size / weight | Where |
 |---|---|---|---|
 | Clock | **Doto** (dot-matrix) | 72px / 900 | Right panel clock only |
-| Numbers, titles | **Oxanium** | 38px gauge, 26px battery, 19px hero title and net speed, 17px percentages, 16px bar clock / 600 | Anything you read first |
+| Numbers, titles | **Oxanium** | 38px gauge, 26px battery, 19px hero title and net speed, 17px percentages / 600 | Anything you read first |
 | Names | **Inter** | 13.5px / 500 | Game titles, track name, disk names |
 | Labels, data | **JetBrainsMono Nerd Font** | 11px caps +0.17em (section labels), 11 to 12.5px (values), tabular numbers | Everything else |
 | Kanji flourish | DotGothic16 | 14px | Weekday under the clock |
@@ -85,7 +85,7 @@ Inter and JetBrainsMono Nerd Font were already on the laptop at the time of the 
 1. **Left island:** launcher (solid accent circle), numbered workspaces (active one is a wide accent pill, occupied ones get a dot), weather in its own pill.
 2. **Centre island:** live EQ bars, track and artist, a 2px progress line, prev / pause / next.
 3. **Right island:** tray, then three **micro-meters** (label, value, 3px fill; CPU, GPU, RAM), then network, volume, battery, and updates as an amber chip.
-4. **Clock island:** date, time, power button at the far right edge.
+4. **Power island:** a small round pill with the power button at the far right edge. The top bar has no date or time; the clock lives in the right panel.
 
 Changes from today: power moved from beside the launcher to the far right; disk % dropped from the bar (it changes once a week, it lives in the panel); GPU added (it is what you actually watch in a game).
 
@@ -123,7 +123,7 @@ These describe how the draft is built, including its compromises. They are not d
 
 | Piece | Host | How |
 |---|---|---|
-| Top bar | **Waybar**, restyled | Islands are groups. Micro-meter and track-progress fills are `p0`..`p100` classes that set `background-size`. The clock is two `clock` modules so date and time can be styled apart. |
+| Top bar | **Waybar**, restyled | Islands are groups. Micro-meter and track-progress fills are `p0`..`p100` classes that set `background-size`. |
 | Game deck + Vitals | **Eww**, two windows (`:stacking "bottom"`, not exclusive) | Gauges are `circular-progress` over a static SVG tick ring; cell meters are a `for` loop of boxes; charts are `graph`; covers are CSS background images. Replaces the second Waybar and Conky. |
 | Data | `dusk-sys.service` (Python, stdlib) | One sampler writes one JSON file every 2 s; the bar and the panel both read it. |
 | Dock | COSMIC panel config | Not built. |

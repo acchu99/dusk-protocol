@@ -82,6 +82,7 @@ The configs are now installed on the laptop (CachyOS, COSMIC 1.x, cosmic-comp 1.
 | Mockup | Config |
 |---|---|
 | Hero brackets: two (top left, top right). The brief asked for four; the mockup (`<i class="tk a"> <i class="tk b">`) and DESIGN.md have two, and bottom brackets would sit on the title and Play button | Two, as in the mockup |
+| Top bar: date/time pill, then power button | Top bar has no date/time; the clock lives in the right panel. The far-right pill is the power button only |
 | Pulsing "live" dot on the hero | Not done; the kicker only turns green |
 | Mirrored network chart with fill below the line | Upload is a line only. Eww 0.6.0 had no usable `flip-y` here (0.5 rejected it) and GTK3 CSS has no transforms, so the chart is built from two graphs and an inverted series; the area below the upload line is not filled |
 | 4 numbered workspaces, dots on occupied ones | COSMIC workspaces are dynamic and Waybar's `ext/workspaces` lists only existing ones. Not invented. Waybar has no "occupied" class, so every listed inactive workspace gets the dot (COSMIC's trailing empty workspace also gets one) |

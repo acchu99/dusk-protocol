@@ -104,14 +104,7 @@
     "on-click": "cosmic-term -- bash -c 'sudo pacman -Syu; read -p Done'"
   },
 
-  // ---- far right: time and power ----
-  "group/time": { "orientation": "horizontal", "modules": ["clock#date", "clock#time", "custom/power"] },
-  "clock#date": {
-    "format": "{:%a %d %b}",
-    "tooltip-format": "<tt>{calendar}</tt>",
-    "interval": 60,
-    "on-click": "cosmic-settings date-time"
-  },
-  "clock#time": { "format": "{:%H:%M}", "tooltip": false, "interval": 15, "on-click": "cosmic-settings date-time" },
+  // ---- far right: power ----
+  "group/time": { "orientation": "horizontal", "modules": ["custom/power"] },
   "custom/power": { "format": "", "tooltip-format": "Power menu", "on-click": "cosmic-osd shutdown" }
 }
