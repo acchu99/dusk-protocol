@@ -99,7 +99,7 @@ Changes from today: power moved from beside the launcher to the far right; disk 
 2. **Core.** Two 270° tachometers (CPU, GPU) with a tick ring and a red zone past 84 %. Under each: temperature chip, then clock speed / VRAM. A sleeping GPU shows `zZ`, "asleep · saving battery" and an empty track, so idle never looks broken. Then one 60 s history chart for both, fan chips, and the top two processes with mini bars.
 3. **Memory.** 32-cell meter, used / total, top process, swap (amber only when swap is in use).
 4. **Storage.** One 32-cell meter per disk, read / write rate in the header.
-5. **Network.** Big down and up numbers, one mirrored chart (down above the line, up below in `moon`).
+5. **Network.** Big down and up numbers, one mirrored chart (down above the line, up below in `moon`). The header masks the local address until hovered.
 6. **Power.** 12 large battery cells, percentage, status, uptime, kernel and load in the footer.
 
 Fans: fan 1 shows rpm or "idle". Fan 2 shows "idle" at rest, and an amber **"FAN 2 stalled"** chip when it reads 0 rpm while fan 1 is spinning. That is the design answer to the suspected dead fan.

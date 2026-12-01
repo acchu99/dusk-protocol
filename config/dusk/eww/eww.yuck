@@ -5,12 +5,13 @@
 ;; Tuning: PANEL GEOMETRY is at the bottom of this file.
 
 ;; ---------- data ----------
-(defpoll sys   :interval "2s"  :initial '{"ts": 1796076800, "clock": {"h": "--", "m": "--", "day": "NO DATA", "jp": "", "date": "dusk-sys.service is not running"}, "cpu": {"pct": 0, "lvl": "", "temp": 0, "tlvl": "", "ghz": "0.00", "name": "i7-7700HQ"}, "gpu": {"awake": false, "pct": 0, "lvl": "", "temp": 0, "tlvl": "", "vram": "0.0G", "name": "GTX 1050 Ti"}, "core": {"state": "no data", "slvl": "", "alarm": false}, "fan": {"f1": "idle", "f1_on": false, "f2": "idle", "f2_stalled": false, "present": false}, "procs": [{"name": "-", "cpu": "0.0", "bar": 0}, {"name": "-", "cpu": "0.0", "bar": 0}], "mem": {"pct": 0, "lvl": "", "lit": 0, "text": "0.00 / 0.00 GiB", "top": "", "swap": "swap unused", "swap_used": false, "note": ""}, "disks": [{"name": "System", "mounted": false, "pct": 0, "lit": 0, "text": "waiting for sampler"}, {"name": "Games HDD", "mounted": false, "pct": 0, "lit": 0, "text": "waiting for sampler"}], "io": "R 0 B/s · W 0 B/s", "net": {"up_": false, "label": "offline", "down_pct": 0, "up_inv": 100, "down": "0", "down_u": "B/s", "up": "0", "up_u": "B/s", "down_raw": 0, "up_raw": 0}, "bat": {"present": false, "pct": 0, "lit": 0, "lvl": "g", "text": "No battery", "alarm": false}, "uptime": "0 m", "load": "-", "kernel": "sampler not running"}' "~/.config/dusk/scripts/read-sys.sh")
+(defpoll sys   :interval "2s"  :initial '{"ts": 1796076800, "clock": {"h": "--", "m": "--", "day": "NO DATA", "jp": "", "date": "dusk-sys.service is not running"}, "cpu": {"pct": 0, "lvl": "", "temp": 0, "tlvl": "", "ghz": "0.00", "name": "i7-7700HQ"}, "gpu": {"awake": false, "pct": 0, "lvl": "", "temp": 0, "tlvl": "", "vram": "0.0G", "name": "GTX 1050 Ti"}, "core": {"state": "no data", "slvl": "", "alarm": false}, "fan": {"f1": "idle", "f1_on": false, "f2": "idle", "f2_stalled": false, "present": false}, "procs": [{"name": "-", "cpu": "0.0", "bar": 0}, {"name": "-", "cpu": "0.0", "bar": 0}], "mem": {"pct": 0, "lvl": "", "lit": 0, "text": "0.00 / 0.00 GiB", "top": "", "swap": "swap unused", "swap_used": false, "note": ""}, "disks": [{"name": "System", "mounted": false, "pct": 0, "lit": 0, "text": "waiting for sampler"}, {"name": "Games HDD", "mounted": false, "pct": 0, "lit": 0, "text": "waiting for sampler"}], "io": "R 0 B/s · W 0 B/s", "net": {"up_": false, "label": "offline", "ssid": "", "ip": "", "label_masked": "offline", "down_pct": 0, "up_inv": 100, "down": "0", "down_u": "B/s", "up": "0", "up_u": "B/s", "down_raw": 0, "up_raw": 0}, "bat": {"present": false, "pct": 0, "lit": 0, "lvl": "g", "text": "No battery", "alarm": false}, "uptime": "0 m", "load": "-", "kernel": "sampler not running"}' "~/.config/dusk/scripts/read-sys.sh")
 (defpoll games :interval "30s" :initial '{"count": 0, "label": "", "more": "", "shelf": [], "hero": {"title": "Loading library", "kicker": "LIBRARY", "sub": "", "live": false, "cover": "", "uri": "steam://open/games"}}' "python3 ~/.config/dusk/scripts/games.py")
 (defpoll epic  :interval "3h"  :initial '{"now": [{"title": "Loading", "left": "", "url": "https://store.epicgames.com/en-US/free-games"}], "has_now": false, "next": [], "has_next": false, "next_label": "NEXT", "updated": ""}' "python3 ~/.config/dusk/scripts/store.py epic")
 (defpoll steam :interval "3h"  :initial '{"lists": [[], [], []], "ok": false, "updated": "loading"}' "python3 ~/.config/dusk/scripts/store.py steam")
 (defpoll tick  :interval "1s"  :initial "0" "~/.config/dusk/scripts/tick.sh")
 (defpoll phase :interval "1s"  :initial "0" "~/.config/dusk/scripts/phase.sh")
+(defvar net_reveal false) ; true while the mouse is over the NETWORK header (shows the local IP)
 (defvar pin -1)          ; -1 = Steam tabs rotate on their own, 0..2 = held on that tab
 (defvar c32 "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]")
 (defvar c12 "[0,1,2,3,4,5,6,7,8,9,10,11]")
@@ -202,7 +203,8 @@
 (defwidget network []
   (box :class "card" :orientation "v" :space-evenly false
     (hd :icon "" :label "NETWORK"
-      (label :class "aux" :limit-width 34 :text "${sys.net.label}"))
+      (eventbox :onhover "${EWW_CMD} update net_reveal=true" :onhoverlost "${EWW_CMD} update net_reveal=false"
+        (label :class "aux" :limit-width 34 :text {net_reveal ? sys.net.label : sys.net.label_masked})))
     (box :orientation "h" :space-evenly false :spacing 12
       (box :orientation "v" :space-evenly false :valign "center" :width 120
         (box :class "sp" :orientation "h" :space-evenly false :spacing 5

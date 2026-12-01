@@ -414,6 +414,9 @@ def build(c, th, v):
         "disks": v["disks"],
         "io": f"R {hjoin(v['r'], True)} · W {hjoin(v['w'], True)}",
         "net": {"up_": bool(v["ifname"]), "label": " · ".join(x for x in (v["ssid"], v["ip"]) if x) or "offline",
+                # split for the panel: the NETWORK header shows label_masked until hovered, then label
+                "ssid": v["ssid"], "ip": v["ip"],
+                "label_masked": " · ".join(x for x in (v["ssid"], "•••.•••.•••.•••" if v["ip"] else "") if x) or "offline",
                 "down": d_v, "down_u": d_u, "up": u_v, "up_u": u_u, "down_raw": round(v["down"]), "up_raw": round(v["up"]),
                 # one scale for both directions; upload is inverted so a plain graph draws it hanging from the midline
                 "down_pct": round(100 * v["down"] / ns), "up_inv": 100 - round(100 * v["up"] / ns)},

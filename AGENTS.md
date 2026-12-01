@@ -48,6 +48,7 @@ Compare each state with the real desktop (`cosmic-screenshot --interactive=false
 | Piece | Position and size |
 |---|---|
 | Top bar | x 14 to 1906, y 10, height 42. Pills radius 21, 8px apart. Media pill truly centred |
+| Network header | The NETWORK header shows the Wi-Fi name and a masked address (`•••.•••.•••.•••`) until the mouse hovers it, then the local IP (Eww `eventbox` + `net_reveal` var, text from `net.ssid` / `net.ip` / `net.label_masked` in `sys.py`; `net.label` kept). Not yet checked on the laptop. The Waybar `network` module only shows `{essid} {ipaddr}` in its hover tooltip, left as is |
 | Left and right panels | x 16 and x 1532, width 372, **y 64 to 1066 (1002px tall)** |
 | Cards | radius 18, padding 14×16, 10px apart |
 | Dock | centred, 12px from bottom, height 66, radius 24, 48px tiles |
