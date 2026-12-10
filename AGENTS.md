@@ -35,13 +35,11 @@ Open the mockup in a browser (it needs internet once, for Google Fonts). URL swi
 | `wp` | wallpaper id, e.g. `07-wolf-moon` (default) |
 | `tab` | `deals`, `top`, `new` |
 | `acc` | `match` (accent follows wallpaper; optional, default is crimson) |
-| `win`, `view=before` | sample terminal window, old desktop (neither is part of the design) |
+| `win` | sample terminal window (not part of the design) |
 
 ```bash
 chromium --headless --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6000 --screenshot=target-idle.png "file://$PWD/desktop-mockup.html?clean&still&load=idle"
 ```
-
-Compare each state with the real desktop (`cosmic-screenshot --interactive=false`). Do not call it done without side-by-side screenshots of idle, in game and redline.
 
 ## Mockup geometry (1920×1080)
 
@@ -156,8 +154,8 @@ WantedBy=graphical-session.target
 
 5. **COSMIC settings** (none are in this repo):
    - Top panel off: `~/.config/cosmic/com.system76.CosmicPanel/v1/entries` is `["Dock"]`.
-   - Dock before this redesign: bottom, floating, size 72, spacing 4, margin 6, radius 160, opacity 0.15, no autohide. Pinned: Steam, Heroic, Firefox, Files, Store, Settings, Terminal.
+   - Dock: bottom, floating, size 72, spacing 4, margin 6, radius 160, opacity 0.15, no autohide. Pinned: Steam, Heroic, Firefox, Files, Store, Settings, Terminal.
    - Dark theme, accent `#E1152C`, UI font Inter, monospace JetBrainsMono Nerd Font.
-   - Icon theme before this redesign: `Tela-circle-red-gamer`. It is not in this repo; ask the owner where it came from.
+   - Icon theme: `Tela-circle-red-gamer`. It is not in this repo; ask the owner where it came from.
    - Wallpaper slideshow: see the table above.
 

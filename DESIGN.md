@@ -8,7 +8,7 @@ Open `desktop-mockup.html` to see it running. **The mockup is the visual target:
 - **What this is:** the four pieces of chrome that sit on the wallpaper: top bar, left game panel, right system panel, dock.
 - **Who it's for:** one person, at a desk or on the couch, glancing at the screen between matches.
 - **The one thing to remember:** *you can read the whole machine in one glance, and it looks like a late-night save point.*
-- **What was wrong before:** every value was 10px red-or-white mono text at the same weight. Nothing ranked above anything else, three of the five graphs were empty boxes, and red meant "decoration", so it could never mean "look here".
+- **Design problem:** every value was 10px red-or-white mono text at the same weight. Nothing ranked above anything else, three of the five graphs were empty boxes, and red meant "decoration", so it could never mean "look here".
 
 ## Aesthetic direction
 

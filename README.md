@@ -80,7 +80,6 @@ The mockup loads its fonts (Doto, Oxanium, Inter, JetBrains Mono, DotGothic16) f
 | `wallpapers/*.jpg` | 20 wallpapers, 3840×2160 |
 | `wallpapers/thumbs/`, `wallpapers/manifest.js` | Thumbnails and the list the mockup reads (title, mood, accent) |
 | `wallpapers/src/` | The wallpaper generator: `kit.js`, one file per scene in `scenes/`, `build.py`, `render.sh` |
-| `reference/` | Screenshots of the desktop before the redesign (used by the mockup's "Current" view) |
 | `CLAUDE.md` | Notes for coding agents working in this repo |
 | `LICENSE`, `NOTICE.md` | MIT license, and what it does not cover |
 

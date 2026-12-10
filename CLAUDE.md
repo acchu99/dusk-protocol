@@ -15,7 +15,6 @@ In QA mode, flag any code that doesn't match DESIGN.md.
 ## Layout
 - `desktop-mockup.html` is the interactive 1920×1080 mock (add `?clean` for the bare desktop).
 - `wallpapers/src` holds the wallpaper generator: `kit.js` (toolkit), `scenes/*.js` (one file per wallpaper), `build.py` (renders 4K JPGs, thumbnails and `manifest.js`).
-- `reference/` holds screenshots of the desktop before the redesign. It is third-party material (see `NOTICE.md`).
 - `config/` holds the draft configs (Waybar bar, Eww panels in `config/dusk/eww`, scripts in `config/dusk/scripts`, systemd units, `install.sh`, `uninstall.sh`). Read `config/README.md` for what has and has not been tested. Icons in these files are literal Nerd Font glyphs; edit with care. After any config change, run `config/test/run.sh` (Docker: headless sway + Waybar + Eww) and look at the screenshot before calling it done.
 
 ## Constraints carried over from the laptop

@@ -2,10 +2,6 @@
 
 The MIT license in `LICENSE` covers the original work in this repository: the code, configs, documentation, mockup and generated wallpapers. It does not cover the following.
 
-## Screenshots with third-party artwork
-
-`reference/` shows the desktop before the redesign. They include wallpaper art, game cover art, logos and icons that belong to their respective owners. No license is granted for them.
-
 ## Names and trademarks
 
 Game, film and anime titles appear as wallpaper inspirations, store listings and sample data. They are trademarks of their owners. This project is not affiliated with or endorsed by any of them. The wallpapers are original scenes and are not official artwork.

@@ -70,8 +70,6 @@ body.clean .frame{border:0;border-radius:0}
 /* ---------- the 1920x1080 desktop ---------- */
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;font-size:13px;line-height:1.25;-webkit-font-smoothing:antialiased}
 .wall{position:absolute;inset:0;background:#120e16 center/cover no-repeat;transition:background-image .4s}
-.before{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:50}
-.stage.is-before .before{display:block}
 .glass{background:var(--glass);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 rgba(255,240,228,.05)}
 .grainy{position:relative}
 .grainy::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
@@ -254,7 +252,6 @@ body.clean .frame{border:0;border-radius:0}
   </header>
 
   <div class="controls">
-    <div class="ctl"><span>View</span><div class="segc" id="c-view"><button data-v="after" class="on">Proposed</button><button data-v="before">Current</button></div></div>
     <div class="ctl"><span>Load</span><div class="segc" id="c-load"><button data-v="idle" class="on">Idle</button><button data-v="game">In game</button><button data-v="red">Redline</button></div></div>
     <div class="ctl"><span>Accent</span><div class="segc" id="c-acc"><button data-v="fixed" class="on">Crimson</button><button data-v="match">Match wallpaper</button></div></div>
     <div class="ctl"><span>Window</span><div class="segc" id="c-win"><button data-v="off" class="on">Off</button><button data-v="on">Terminal</button></div></div>
@@ -417,8 +414,6 @@ body.clean .frame{border:0;border-radius:0}
 
       <!-- ============ DOCK ============ -->
       <div class="dock glass" id="dock"></div>
-
-      <img class="before" src="reference/current-desktop.png" alt="Current desktop, before the redesign">
     </div>
   </div>
 
@@ -652,7 +647,6 @@ body.clean .frame{border:0;border-radius:0}
   document.querySelectorAll('#thumbs button').forEach((b, j) => b.addEventListener('click', () => { setWall(j); scrollTo({ top: 0, behavior: 'smooth' }); }));
   $('#wp-prev').onclick = () => setWall(wi - 1); $('#wp-next').onclick = () => setWall(wi + 1);
   const group = (id, fn) => $(id).addEventListener('click', (e) => { const v = e.target.dataset.v; if (!v) return; $(id).querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === e.target)); fn(v); });
-  group('#c-view', (v) => stage.classList.toggle('is-before', v === 'before'));
   group('#c-load', (v) => { cur = v; seed(); render(); });
   group('#c-acc', (v) => { accMode = v; setWall(wi); });
   group('#c-win', (v) => stage.classList.toggle('show-win', v === 'on'));
@@ -665,7 +659,6 @@ body.clean .frame{border:0;border-radius:0}
   if (q.get('acc') === 'match') accMode = 'match';
   if (q.has('win')) stage.classList.add('show-win');
   if (q.get('tab')) tab = q.get('tab');
-  if (q.get('view') === 'before') { stage.classList.add('is-before'); document.querySelectorAll('#c-view button').forEach((x) => x.classList.toggle('on', x.dataset.v === 'before')); }
   seed(); render(); deals(); setWall(wi);
   if (!q.has('still')) setInterval(() => { push(S[cur]); render(); }, 1500);
 })();
