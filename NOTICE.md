@@ -4,7 +4,7 @@ The MIT license in `LICENSE` covers the original work in this repository: the co
 
 ## Screenshots with third-party artwork
 
-`reference/` and `previews/00-before-after.png` show the desktop before the redesign. They include wallpaper art, game cover art, logos and icons that belong to their respective owners. No license is granted for them.
+`reference/` shows the desktop before the redesign. They include wallpaper art, game cover art, logos and icons that belong to their respective owners. No license is granted for them.
 
 ## Names and trademarks
 

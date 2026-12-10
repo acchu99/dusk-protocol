@@ -3,12 +3,61 @@
 A lofi-futurist redesign of the desktop chrome on the CachyOS + COSMIC gaming laptop, plus 20 matching wallpapers.
 The design is in the interactive mockup. `config/` holds draft configs that build it. As of 30 Nov 2026 neither has been installed on the laptop.
 
+<p align="center">
+  <a href="previews/02-in-game-frostfjord.png"><img src="assets/previews/hero.jpg" alt="Dusk Protocol desktop in game over the Frostfjord wallpaper" width="100%"></a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="previews/01-idle-wolf-moon.png"><img src="assets/previews/01-idle-wolf-moon.jpg" alt="Idle" width="400"></a><br><sub>Idle</sub></td>
+    <td align="center"><a href="previews/03-redline-ashlands.png"><img src="assets/previews/03-redline-ashlands.jpg" alt="Redline" width="400"></a><br><sub>Redline</sub></td>
+    <td align="center"><a href="previews/05-adaptive-accent-arc-core.png"><img src="assets/previews/05-adaptive-accent-arc-core.jpg" alt="Adaptive accent" width="400"></a><br><sub>Adaptive accent</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="previews/06-real-config-in-game.png"><img src="assets/previews/06-real-config-in-game.jpg" alt="Real config, in game" width="400"></a><br><sub>Real config, in game</sub></td>
+    <td align="center"><a href="previews/07-real-config-idle.png"><img src="assets/previews/07-real-config-idle.jpg" alt="Real config, idle" width="400"></a><br><sub>Real config, idle</sub></td>
+    <td align="center"><a href="previews/08-real-config-redline.png"><img src="assets/previews/08-real-config-redline.jpg" alt="Real config, redline" width="400"></a><br><sub>Real config, redline</sub></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td><a href="wallpapers/01-vigil.jpg"><img src="wallpapers/thumbs/01-vigil.jpg" alt="Vigil" width="180"></a></td>
+    <td><a href="wallpapers/02-arc-core.jpg"><img src="wallpapers/thumbs/02-arc-core.jpg" alt="Arc Core" width="180"></a></td>
+    <td><a href="wallpapers/03-stormcaller.jpg"><img src="wallpapers/thumbs/03-stormcaller.jpg" alt="Stormcaller" width="180"></a></td>
+    <td><a href="wallpapers/04-frostfjord.jpg"><img src="wallpapers/thumbs/04-frostfjord.jpg" alt="Frostfjord" width="180"></a></td>
+    <td><a href="wallpapers/05-eagle-dawn.jpg"><img src="wallpapers/thumbs/05-eagle-dawn.jpg" alt="Eagle Dawn" width="180"></a></td>
+  </tr>
+  <tr>
+    <td><a href="wallpapers/06-ashlands.jpg"><img src="wallpapers/thumbs/06-ashlands.jpg" alt="Ashlands" width="180"></a></td>
+    <td><a href="wallpapers/07-wolf-moon.jpg"><img src="wallpapers/thumbs/07-wolf-moon.jpg" alt="Wolf Moon" width="180"></a></td>
+    <td><a href="wallpapers/08-beyond-the-walls.jpg"><img src="wallpapers/thumbs/08-beyond-the-walls.jpg" alt="Beyond The Walls" width="180"></a></td>
+    <td><a href="wallpapers/09-twilight-comet.jpg"><img src="wallpapers/thumbs/09-twilight-comet.jpg" alt="Twilight Comet" width="180"></a></td>
+    <td><a href="wallpapers/10-sunbreak.jpg"><img src="wallpapers/thumbs/10-sunbreak.jpg" alt="Sunbreak" width="180"></a></td>
+  </tr>
+  <tr>
+    <td><a href="wallpapers/11-the-door.jpg"><img src="wallpapers/thumbs/11-the-door.jpg" alt="The Door" width="180"></a></td>
+    <td><a href="wallpapers/12-seaside-crossing.jpg"><img src="wallpapers/thumbs/12-seaside-crossing.jpg" alt="Seaside Crossing" width="180"></a></td>
+    <td><a href="wallpapers/13-higanbana.jpg"><img src="wallpapers/thumbs/13-higanbana.jpg" alt="Higanbana" width="180"></a></td>
+    <td><a href="wallpapers/14-sawtooth-sun.jpg"><img src="wallpapers/thumbs/14-sawtooth-sun.jpg" alt="Sawtooth Sun" width="180"></a></td>
+    <td><a href="wallpapers/15-wisteria-night.jpg"><img src="wallpapers/thumbs/15-wisteria-night.jpg" alt="Wisteria Night" width="180"></a></td>
+  </tr>
+  <tr>
+    <td><a href="wallpapers/16-hollow-sky.jpg"><img src="wallpapers/thumbs/16-hollow-sky.jpg" alt="Hollow Sky" width="180"></a></td>
+    <td><a href="wallpapers/17-divergence.jpg"><img src="wallpapers/thumbs/17-divergence.jpg" alt="Divergence" width="180"></a></td>
+    <td><a href="wallpapers/18-abduction-hour.jpg"><img src="wallpapers/thumbs/18-abduction-hour.jpg" alt="Abduction Hour" width="180"></a></td>
+    <td><a href="wallpapers/19-after-school.jpg"><img src="wallpapers/thumbs/19-after-school.jpg" alt="After School" width="180"></a></td>
+    <td><a href="wallpapers/20-last-page.jpg"><img src="wallpapers/thumbs/20-last-page.jpg" alt="Last Page" width="180"></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>20 wallpapers, 3840×2160 — click any to open the full-size file</sub></p>
+
 ## Start here
 
 **Setting up the laptop, or handing this to another agent? Read `AGENTS.md` first.** The mockup is the target; the configs are an untrusted draft.
 
 1. Open **`desktop-mockup.html`** in a browser. It is the whole desktop at 1920×1080, live:
-   - **View**: Proposed / Current (the real screenshot from 30 Nov, for before and after).
    - **Load**: Idle / In game / Redline. Shows how every meter and alert behaves.
    - **Accent**: Crimson (default) or matched to the wallpaper.
    - **Wallpaper**: arrows, the thumbnail strip, or the left / right keys.
@@ -27,7 +76,7 @@ The mockup loads its fonts (Doto, Oxanium, Inter, JetBrains Mono, DotGothic16) f
 | `DESIGN.md` | The design system: tokens, type, layout, behaviour |
 | `config/` | Draft configs: Waybar top bar, Eww panels, scripts, systemd units, `install.sh`, `uninstall.sh` |
 | `config/test/` | Docker rig that renders the configs in a throwaway desktop |
-| `previews/` | `00` before/after, `01`–`05` mockup states, `06`–`08` the draft configs running, wallpaper contact sheet |
+| `previews/` | `01`–`05` mockup states, `06`–`08` the draft configs running, wallpaper contact sheet |
 | `wallpapers/*.jpg` | 20 wallpapers, 3840×2160 |
 | `wallpapers/thumbs/`, `wallpapers/manifest.js` | Thumbnails and the list the mockup reads (title, mood, accent) |
 | `wallpapers/src/` | The wallpaper generator: `kit.js`, one file per scene in `scenes/`, `build.py`, `render.sh` |
