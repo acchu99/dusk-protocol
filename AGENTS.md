@@ -154,8 +154,6 @@ WantedBy=graphical-session.target
 
 5. **COSMIC settings** (none are in this repo):
    - Top panel off: `~/.config/cosmic/com.system76.CosmicPanel/v1/entries` is `["Dock"]`.
-   - Dock: bottom, floating, size 72, spacing 4, margin 6, radius 160, opacity 0.15, no autohide. Pinned: Steam, Heroic, Firefox, Files, Store, Settings, Terminal.
    - Dark theme, accent `#E1152C`, UI font Inter, monospace JetBrainsMono Nerd Font.
-   - Icon theme: `Tela-circle-red-gamer`. It is not in this repo; ask the owner where it came from.
    - Wallpaper slideshow: see the table above.
 
