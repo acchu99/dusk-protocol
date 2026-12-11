@@ -118,7 +118,7 @@ tooltip label { color: $text; font-family: $ui; font-size: 12px; padding: 4px 8p
 .lg-cpu { color: $muted; }
 .kv { margin-top: 9px; }
 .procs { margin-top: 7px; }
-.proc { min-height: 23px; font-family: $mono; font-size: 11.5px; }
+.proc { min-height: 20px; font-family: $mono; font-size: 11.5px; }
 .proc-n { color: $muted; }
 .proc-b trough { min-height: 3px; border-radius: 2px; background-color: $cell; }
 .proc-b progress { min-height: 3px; border-radius: 2px; background-color: $muted; }
@@ -129,7 +129,7 @@ tooltip label { color: $text; font-family: $ui; font-size: 12px; padding: 4px 8p
 .c.on.w { background-color: $warn; }
 .c.on.h { background-color: $hot; }
 .c.on.g { background-color: $ok; }
-.seg.big, .seg.big .c { min-height: 22px; border-radius: 3px; }
+.seg.big, .seg.big .c { min-height: 18px; border-radius: 3px; }
 .line { margin-bottom: 6px; }
 .line-n { font-size: 13px; font-weight: 500; }
 .line-x { font-family: $mono; font-size: 11.5px; color: $muted; }
@@ -147,3 +147,11 @@ tooltip label { color: $text; font-family: $ui; font-size: 12px; padding: 4px 8p
 .n-up { color: $moon; background-color: transparent; }
 
 .bat-pc { font-family: $disp; font-size: 26px; font-weight: 600; }
+.hcb { margin-top: 6px; }
+.hcb-in { min-height: 28px; padding: 0 10px; border-radius: 8px; background-color: $well; border: 1px solid $stroke; }
+.hcb:hover .hcb-in { border-color: $hot; }
+.hcb-ico { font-family: $mono; font-size: 14px; color: $hot; }
+.hcb-lbl { font-family: $mono; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: $muted; }
+.hcb:hover .hcb-lbl { color: $text; }
+.hcb-in.running .hcb-ico { color: $warn; }
+.hcb-in.missing .hcb-ico, .hcb-in.missing .hcb-lbl { color: $dim; }

@@ -9,6 +9,7 @@
 (defpoll games :interval "30s" :initial '{"count": 0, "label": "", "more": "", "shelf": [], "hero": {"title": "Loading library", "kicker": "LIBRARY", "sub": "", "live": false, "cover": "", "uri": "steam://open/games"}}' "python3 ~/.config/dusk/scripts/games.py")
 (defpoll epic  :interval "3h"  :initial '{"now": [{"title": "Loading", "left": "", "url": "https://store.epicgames.com/en-US/free-games"}], "has_now": false, "next": [], "has_next": false, "next_label": "NEXT", "updated": ""}' "python3 ~/.config/dusk/scripts/store.py epic")
 (defpoll steam :interval "3h"  :initial '{"lists": [[], [], []], "ok": false, "updated": "loading"}' "python3 ~/.config/dusk/scripts/store.py steam")
+(defpoll hc :interval "2s" :initial '{"state": "none", "chip": "off", "label": "", "tip": ""}' "~/.config/dusk/scripts/health-state.sh")
 (defpoll tick  :interval "1s"  :initial "0" "~/.config/dusk/scripts/tick.sh")
 (defpoll phase :interval "1s"  :initial "0" "~/.config/dusk/scripts/phase.sh")
 (defvar net_reveal false) ; true while the mouse is over the NETWORK header (shows the local IP)
@@ -156,7 +157,7 @@
           (label :show-truncated false :class "chip" :text {sys.gpu.awake ? "VRAM ${sys.gpu.vram}" : "saving battery"}))
         (label :show-truncated false :class "g-model" :xalign 0.5 :text "${sys.gpu.name}")))
     (overlay
-      (box :class "hist" :height 62)
+      (box :class "hist" :height 46)
       (graph :class "h-cpu" :value {sys.cpu.pct} :min 0 :max 100 :dynamic false :time-range "60s" :thickness 1.4 :line-style "round")
       (graph :class "h-gpu" :value {sys.gpu.pct} :min 0 :max 100 :dynamic false :time-range "60s" :thickness 1.4 :line-style "round" :visible {sys.gpu.awake})
       (box :class "legend" :orientation "h" :space-evenly false :spacing 10 :valign "start"
@@ -220,6 +221,18 @@
         (box :class "n-mid")
         (graph :class "n-up" :vexpand true :value {sys.net.up_inv} :min 0 :max 100 :dynamic false :time-range "60s" :thickness 1.3 :line-style "round")))))
 
+;; Health report button: runs ~/.local/bin/pc-health-report (a separate script) as its own
+;; systemd user unit, so restarting the panels never kills a running report.
+(defwidget healthbtn []
+  (eventbox :class "hcb" :cursor "pointer" :timeout "2s"
+            :tooltip {hc.tip != "" ? hc.tip : "Check drives, temperatures, GPU, battery and fans, then open a report"}
+            :onclick "systemd-run --user --collect --quiet --unit=pc-health-report $HOME/.local/bin/pc-health-report >/dev/null 2>&1 &"
+    (box :class "hcb-in ${hc.state}" :orientation "h" :space-evenly false :spacing 8
+      (label :show-truncated false :class "hcb-ico" :width 20 :xalign 0 :text "󰗶")
+      (label :show-truncated false :class "hcb-lbl" :hexpand true :halign "start" :xalign 0
+             :text {hc.state == "running" ? "CHECKING..." : "HEALTH REPORT"})
+      (label :show-truncated false :class "chip ${hc.chip}" :visible {hc.label != ""} :text "${hc.label}"))))
+
 (defwidget power []
   (box :class {sys.bat.alarm ? "card alarm" : "card"} :orientation "v" :space-evenly false :vexpand true
     (hd :icon "" :label "POWER"
@@ -229,6 +242,7 @@
         (for i in c12
           (box :class {i < sys.bat.lit ? "c on ${sys.bat.lvl}" : "c"})))
       (label :show-truncated false :class "bat-pc ${sys.bat.lvl == 'h' ? 'hot' : ''}" :width 70 :xalign 1 :text "${sys.bat.pct}%"))
+    (healthbtn)
     (box :vexpand true)
     (box :class "foot" :orientation "h" :space-evenly false
       (label :halign "start" :hexpand true :xalign 0 :text "up ${sys.uptime}")
