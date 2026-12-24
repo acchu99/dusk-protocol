@@ -1,11 +1,29 @@
-# Dusk Protocol: CachyOS desktop redesign
+<div align="center">
+
+# 🌆 Dusk Protocol
+
+### A lofi-futurist desktop for the CachyOS gaming laptop.
+
+Redesigned desktop chrome for CachyOS + COSMIC (top bar, game deck, vitals panel, dock) plus 20 matching wallpapers.
+
+![HTML Mockup](https://img.shields.io/badge/Mockup-HTML%2FCSS%2FJS-E34F26?logo=html5&logoColor=white)
+![Platform](https://img.shields.io/badge/CachyOS-COSMIC-00A6A6?logo=archlinux&logoColor=white)
+![Waybar and Eww](https://img.shields.io/badge/Configs-Waybar%20%2B%20Eww-7C3AED)
+![Wallpapers](https://img.shields.io/badge/Wallpapers-20%20%C2%B7%204K-brightgreen)
+![MIT License](https://img.shields.io/badge/License-MIT-blue)
+
+<a href="previews/02-in-game-frostfjord.png"><img src="assets/previews/hero.jpg" alt="Dusk Protocol desktop in game over the Frostfjord wallpaper" width="100%"></a>
+
+</div>
+
+---
+
+## ✨ What it is
 
 A lofi-futurist redesign of the desktop chrome on the CachyOS + COSMIC gaming laptop, plus 20 matching wallpapers.
-The design is in the interactive mockup. `config/` holds draft configs that build it. As of 30 Nov 2026 neither has been installed on the laptop.
+The design is in the interactive mockup. `config/` holds draft configs that build it. Neither has been installed on the laptop yet.
 
-<p align="center">
-  <a href="previews/02-in-game-frostfjord.png"><img src="assets/previews/hero.jpg" alt="Dusk Protocol desktop in game over the Frostfjord wallpaper" width="100%"></a>
-</p>
+## 🖼️ Gallery
 
 <table align="center">
   <tr>
@@ -53,7 +71,7 @@ The design is in the interactive mockup. `config/` holds draft configs that buil
 
 <p align="center"><sub>20 wallpapers, 3840×2160 — click any to open the full-size file</sub></p>
 
-## Start here
+## 🚀 Start here
 
 **Setting up the laptop, or handing this to another agent? Read `AGENTS.md` first.** The mockup is the target; the configs are an untrusted draft.
 
@@ -67,7 +85,8 @@ The design is in the interactive mockup. `config/` holds draft configs that buil
 
 The mockup loads its fonts (Doto, Oxanium, Inter, JetBrains Mono, DotGothic16) from Google Fonts, so it needs internet to look right.
 
-## What's in the folder
+
+## 📁 What's in the folder
 
 | Path | What it is |
 |---|---|
@@ -83,7 +102,7 @@ The mockup loads its fonts (Doto, Oxanium, Inter, JetBrains Mono, DotGothic16) f
 | `CLAUDE.md` | Notes for coding agents working in this repo |
 | `LICENSE`, `NOTICE.md` | MIT license, and what it does not cover |
 
-## Setting up a machine
+## 🛠️ Setting up a machine
 
 The short version, run from `config/`:
 
@@ -104,7 +123,7 @@ The configs are an untested draft tied to one laptop, so read these first:
 - [`AGENTS.md`](AGENTS.md): safety rules, known weak spots, and [what a fresh install also needs](AGENTS.md#fresh-install-or-a-different-machine) (the installer does not set up everything).
 - [`config/README.md`](config/README.md): what the installer changes, how to undo it, and what was tested.
 
-## Wallpapers
+## 🎨 Wallpapers
 
 All original scenes, drawn in code. Each one takes the mood of a title from the wish list without using its characters, logos or art. They are composed with the subject toward the middle, quieter edges behind the two side panels and a darker strip behind the dock, and a light film grain.
 
@@ -139,7 +158,7 @@ The installer does not copy wallpapers. From the repo root on the laptop:
 mkdir -p ~/Pictures/wallpapers/dusk && cp wallpapers/*.jpg ~/Pictures/wallpapers/dusk/
 ```
 
-Then pick that folder in COSMIC Settings → Desktop → Wallpaper and set it to rotate (the current setup rotates every 20 minutes). To mix them with the existing set, copy them into the folder that slideshow already uses.
+Then pick that folder in COSMIC Settings → Desktop → Wallpaper and set it to rotate (for example every 20 minutes). To mix them with the existing set, copy them into the folder that slideshow already uses.
 
 ### Change or re-render a wallpaper
 
@@ -151,13 +170,13 @@ python3 wallpapers/src/build.py
 
 That re-renders anything that changed at 3840×2160, and refreshes thumbnails and the manifest. Use `WP_SIZE=1920x1080` for native-size files. It needs Chrome or Chromium and Pillow (`chromium` and `python-pillow` on Arch).
 
-## Status (30 Nov 2026)
+## 📌 Status
 
 - **Design:** done. `desktop-mockup.html` and `DESIGN.md`.
 - **Wallpapers:** done. 20 files in `wallpapers/`.
 - **Configs:** draft. Rendered in a Linux test container, never run on the laptop, and they differ from the mockup in places. The dock is not covered.
 - **In the mockup only:** cover art and icons are stand-ins, and hours played, the track name and the In game / Redline numbers are invented to show the layout. The configs are written to read that data from the machine.
 
-## License
+## 📄 License
 
 MIT, see [`LICENSE`](LICENSE). Third-party material is not covered; see [`NOTICE.md`](NOTICE.md).
